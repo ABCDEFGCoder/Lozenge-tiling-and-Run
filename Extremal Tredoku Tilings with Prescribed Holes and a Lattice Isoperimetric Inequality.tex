@@ -1,0 +1,356 @@
+\documentclass{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\author{Zixuan Ye \and GPT-6.3 Astra}
+\date{December 2026}
+\title{\textbf{Extremal Tredoku Tilings with Prescribed Holes\\ and a Lattice Isoperimetric Inequality}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $M(h)$ be the minimum number of lozenges in a tredoku tiling with exactly $h$ holes of arbitrary shapes. We prove $M(h)=3h/2+\Theta(\sqrt h)$, with lower and upper coefficients $\sqrt{84/13}$ and $\sqrt{14}$ for the square-root error. We determine $M(h)$ through eleven holes. Relative to ordinary polyiamonds the additional cost in elementary triangles has order $\sqrt h$. The lower bound uses a sharp area estimate, up to bounded additive error, for triangular lattice polygons with bounded straight stretches. The upper bound joins rows of small trees in groups of four gaps. The finite classifications and the contact tables have accompanying executable checks.
+\end{abstract}
+\tableofcontents{}
+\section{Holes and outer boundaries}
+Use lattice coordinates in unit vectors $e,f$ at $60^\circ$. A tiling consists of at least five unit lozenges made of pairs of adjacent elementary triangles, with no triangle used twice. Tiles must be edge-connected and remain connected by vertex contacts after any single tile is removed. A track goes from a side midpoint to the opposite midpoint and continues through common sides, maximally in both directions. Its crossed sides stay parallel and it advances strictly along their normal. Every track must contain one or three tiles. We count the latter as runs. Holes are bounded components of the complement of the closed union. Their boundaries may touch at vertices.
+
+The hole-free parameter problem was treated by Blackburn \cite{B}. Ridout \cite[Sections 9.1 and 9.4]{R} gave examples for every positive hole count (see in particular the extension in Figure 9.3), an estimate assuming unit triangular holes, and examples with 17 and 18 tiles for five and six holes. We improve the five-hole example and prove optimality for six holes. We write $M(h)$ for the minimum tile count with exactly $h$ holes.
+\newpage
+\begin{theorem}\label{main}
+The minimum numbers of tiles are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+h&1&2&3&4&5&6&7&8&9&10&11\\\hline
+M(h)&6&7&11&13&15&18&20&21&23&25&27 .
+\end{array}
+\]
+For $h\ge 3279584$,
+\[
+\tfrac32 h+\tfrac8{13}+\sqrt{\tfrac{84}{13}h-\tfrac{6657}{169}}
+\ \le M(h)\le\ \tfrac32h+\sqrt{14h}+\tfrac{29}2 .
+\]
+The displayed lower bound holds already for $h\ge7705$.
+\end{theorem}
+\begin{corollary}\label{price}
+Let $g_\triangle(h)$ be the minimum number of elementary triangles in an edge-connected polyiamond with $h$ holes. Then
+\[
+ 2M(h)-g_\triangle(h)=\Theta(\sqrt h).
+\]
+\end{corollary}
+\begin{proof}
+Splitting each lozenge gives an edge-connected polyiamond with the same complementary components. Malen and Rold\'an \cite[Theorem 1.1]{MR} give
+$g_\triangle(h)=3h+3j+1+\ceil{2h/j}$ for
+$3j(j-1)/2\le h\le3j(j+1)/2$, $j\ge2$.
+Thus $j=\sqrt{2h/3}+O(1)$, so $g_\triangle(h)=3h+2\sqrt{6h}+O(1)$.
+Theorem~\ref{main} gives the claim since $84/13>6$. This compares the full sets of constraints. It does not assign separate costs to pairing, track length and deletion connectivity.
+\end{proof}
+The linear term comes from the perimeter spent surrounding holes. The next term measures how efficiently the outside can close up. Runs of three forbid seven straight steps, which prevents the boundary from attaining the usual hexagonal area constant asymptotically. We isolate precisely the effect of that prohibition.
+
+\begin{theorem}\label{iso}
+For fixed integer $R\ge2$ let $A_R(p)$ be the greatest area in unit lozenges enclosed by a simple polygon of $p$ unit lattice steps, with at most $R$ successive equal steps cyclically. For all sufficiently large integers $p$ such polygons exist and
+\[
+ A_R(p)=c_Rp^2+O_R(1),\qquad c_R=\frac{2R+1}{24(R+1)}.
+\]
+\end{theorem}
+These polygons need not admit tilings. We do not determine whether the normalized error in Theorem~\ref{main} converges.
+
+\section{Counting perimeter and classifying small minima}
+With $t$ tiles and $\rho$ runs, the number of common edges is $s=2\rho\ge t-1$. The edge skeleton is 2-connected since adding a four-cycle along an edge preserves connectivity after deletion of any vertex. Its faces therefore have simple boundaries. For total perimeter $P$, outer perimeter $p$, vertex count $V$ and filled area $A$ in lozenges,
+\begin{equation}\label{budget}
+h=1+3t-s-V,\quad
+p+3h\le P=4(t-\rho)\le4\floor{(t+1)/2},\quad A\ge t+h/2 .
+\end{equation}
+The first identity is Euler's formula. Write $D=2A$ for area measured in triangles. We have $6D\le p^2$. Indeed normalize the coordinate ranges to $[0,X],[0,Y]$ and that of $x+y$ to $[u,X+Y-v]$. Both cuts $u,v$ are between zero and $\min(X,Y)$ by attainment of the coordinate extrema. With $S=X+Y,T=u+v$, the enclosing cut rectangle gives $D\le2XY-u^2-v^2\le(S^2-T^2)/2$. Each step contributes two units of total variation to $x,y,x+y$ together. Hence $p\ge 2S-T$, and $(2S-T)^2-3(S^2-T^2)=(S-2T)^2$.
+
+Consequently
+\begin{equation}\label{H}
+4\floor{(t+1)/2}-3h\ge\sqrt{6(2t+h)}
+\end{equation}
+for unrestricted holes. For $5\le h\le11$ the two values $t=2h+3,2h+4$ fail since $(h+8)^2<6(5h+6)$. Smaller values fail even on replacing the first term by $2(t+1)$, since the resulting difference is increasing for $t\ge1$. Thus $t\ge2h+5$. For $h=1,2,3,4$ we use the examples of \cite[Figure 9.8]{R} and the one-hole minimum there. For $h=2,3,4$ the lower bounds also follow from \eqref{H} by testing $t=5,6$ for two holes, $9,10$ for three, and $11,12$ for four, and using the same monotonicity for smaller values.
+
+\subsection{Witnesses and the finite classification}
+Write $U(x,y)$ for the triangle based at $(x,y)$ with other vertices reached by $e,f$, and $D(x,y)$ for the other half of the unit cell. Triples $(x,y,c)$ pair $U(x,y)$ with $D(x-[c=1],y-[c=2])$ for $c=0,1,2$. For instance a five-hole minimizer is
+\begin{verbatim}
+(-2,2,0) (-2,4,2) (-1,1,1) (-1,4,1) (0,0,1)
+( 0,1,1) ( 0,2,1) ( 0,3,1) ( 0,4,1) (1,0,0)
+( 1,1,1) ( 1,2,1) ( 1,3,0) ( 2,1,0) (2,2,1)
+\end{verbatim}
+Its runs in this order, numbering from one, are
+$(1,3,5)$, $(4,8,12)$, $(7,10,11)$, $(13,14,15)$, $(2,4,9)$, $(3,6,11)$ and $(7,12,15)$.
+It has $V=27,s=14$. The other witnesses through $h=11$ are specified with this one in array \texttt{W} in \texttt{verify.py}. Their respective $(t,\rho,V)$ for $h=6,\ldots,11$ are
+\[
+(18,9,31),(20,10,34),(21,10,36),(23,11,39),(25,12,42),(27,13,45).
+\]
+The verifier checks distinct triangles, edge connectivity, deletion connectivity and the sizes of all nontrivial components of tile adjacency restricted to each shared-edge direction. These components are runs by normal monotonicity. It applies \eqref{budget} to count holes.
+
+For completeness we classify both $t=2h+5,2h+6$ for $5\le h\le9$. In either case $P=4h+12$, since a decrease by four would give $p\le h+8$. Put $a=P-p-3h$. Then $0\le a\le2$, as $(h+9)^2<6(5h+10)$. Each hole has perimeter $q\le5$ and triangle area at most $25/6<6$, so has no interior lattice vertex. Triangulating it gives $q-2$ triangles and $q-3$ internal edges. Thus
+\[
+p=h+12-a,\quad D=2t+h+a.
+\]
+There are $h+a$ vacant triangles with exactly $a$ adjacent pairs and none sharing an edge with the exterior.
+
+\begin{lemma}[Finite contour search]\label{small}
+The counts below are obtained by \texttt{contours.cpp}. Triples are ordered by $a=0,1,2$. The last column identifies congruent tilings.
+\[
+\begin{array}{rr|rrr}
+h&t&\text{outer polygons}&\text{accepted fillings}&\text{classes}\\\hline
+5&15&(1833,56,1)&(1,0,0)&1\\
+5&16&(700,16,0)&(0,0,0)&0\\
+6&17&(2888,72,1)&(0,0,0)&0\\
+6&18&(1123,20,0)&(3,0,0)&3\\
+7&19&(5094,130,1)&(0,0,0)&0\\
+7&20&(2030,39,0)&(2,1,0)&3\\
+8&21&(10334,249,3)&(3,0,0)&3\\
+8&22&(4282,74,1)&(0,0,0)&0\\
+9&23&(23236,592,4)&(2,0,0)&2\\
+9&24&(10039,196,1)&(4,0,0)&4
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Translate the least vertex in $(y,x)$ order to zero. Enumerate positive simple walks closing at step $p$. Unit lattice edges cannot cross internally. In triangle units the signed area increment from $z$ by step $d$ is $\det(z,d)$. For the remaining $k$ steps precompute the maximum returning contribution allowing repeats,
+\[
+ B(k,z)=\max_d\{\det(z,d)+B(k-1,z+d)\},
+\]
+starting with $B(0,0)=0$ and impossible returns valued at $-\infty$. The sentinel $-100000$ suffices since $p\le21$ and the absolute sum is at most $21\cdot42$. A cyclic word of successive direction differences modulo six determines the contour up to translation and rotation. Reflection together with reversed traversal reverses the word. Retain one representative per cyclic shift and reversal.
+\begin{verbatim}
+for each admissible (h,t,a):
+    extend the outer walk by every legal step
+        prune if accumulated area + B < D
+    for each new canonical closed contour of area D:
+        list interior triangles by centroid ray crossing
+        recurse on an undecided triangle:
+            if allowed, leave it vacant and update quotas
+            unless forced vacant, try every free adjacent mate
+            test the two tracks changed by the new pair
+        at completion retest all conditions and canonicalize
+\end{verbatim}
+Scaling centroids by three makes all tests integral. There are at most 59 triangles. Each tile uses one of each orientation, fixing both vacancy quotas. Reject exhausted quotas, insufficient eligible vacancies and excess adjacent vacant pairs. Once $a$ adjacencies occur no further vacancy may border an existing one. A new track exceeding three, or of length two with both ends blocked, cannot be repaired. At length three the undecided neighbors beyond both ends are forced vacant. Choosing such forced positions first loses no filling. At a leaf check connectivity, runs, deletion and the number of edge components of vacancies. These components count holes since open complementary paths can avoid lattice vertices. Minimize the sorted four-vertex sets after translation of the least vertex to zero over the twelve lattice symmetries. Every congruence acts this way by considering one tile. This also removes residual contour symmetries.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\definecolor{sea}{HTML}{B2D9D6}
+\definecolor{bay}{HTML}{75B3BA}
+\definecolor{fog}{HTML}{DEEDF2}
+\definecolor{ink}{HTML}{183E52}
+\definecolor{amber}{HTML}{F5C46C}
+\begin{minipage}[b]{0.48\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.55,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {-1/1,-1/4,0/0,0/1,0/2,0/3,0/4,1/1,1/2,2/2}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {-2/3,1/1,1/4,2/2}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-2/4}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small Five holes, 15 tiles}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.55,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {0/0,0/5,1/0,1/2,1/4,2/0,2/1,2/2,2/3,3/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {-2/5,-1/2,-1/3,0/4,3/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-2/3,-1/4,-1/5,0/2,3/2}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small Seven holes, 20 tiles}
+\end{minipage}
+\caption{Two minimizers. Unshaded bounded components are holes. The example on the right has one lozenge hole in addition to six unit triangles.}
+\label{fig:holes}
+\end{figure}
+
+The two empty rows for $t=17,19$ at six and seven holes finish the minimum table. At seven holes one optimum has a lozenge hole and six triangular holes. This rules out the assertion that every minimizer must have only triangular holes. An optimum with only triangular holes still exists in this case.
+
+\section{A sharp area law for short straight stretches}
+\subsection{The norm and averaging}
+Write $L=R+1$. Let $B$ be the convex hull of the two division points in ratios $R:1,1:R$ on each edge of the hexagon of steps $e,f,f-e,-e,-f,e-f$. Work in coordinate area so a unit lozenge has area one. The polar $B^\circ$ has the six original supporting functionals, represented by $(1,1)$ and its dual lattice rotations, and six cut functionals represented by
+$(2L,L)/(2L-1)$. Indeed the latter equals one at the two cuts beside $e$. The old polar has area three, and each added triangle has base one and height $1/(2L-1)$ in its rotated coordinates. Thus $|B^\circ|=3+3/(2L-1)$.
+
+We use the polygonal case of the normed-plane isoperimetric inequality \cite{Bus}, giving the argument to specify the normalization. For any closed polygonal walk of signed area $\mathcal A$ and length $P_B$ in the norm with unit ball $B$,
+\begin{equation}\label{norm}
+\mathcal A\le P_B^2/(4|B^\circ|)=c_R P_B^2 .
+\end{equation}
+Here are details. For a convex polygon $K$ rotate the polar clockwise by a right angle in the coordinate plane to form $W$. Parallel displacement along each outward unit normal gives
+$|K+\delta W|=|K|+\delta P_B(K)+O(\delta^2)$, since an edge vector $v$ contributes $\max_{w\in B^\circ}w\cdot v$ and corner errors are quadratic. Also $|K+\delta W|^{1/2}\ge |K|^{1/2}+\delta|W|^{1/2}$. To see this, normalize each summand to area one and take a weighted Minkowski average. At abscissas $x_i(t)$ cutting off left area $t\in(0,1)$ the vertical lengths $y_i$ satisfy $x'_i=1/y_i$. At the averaged abscissa the slice length is at least the averaged length. Multiplication by the derivative of that abscissa gives at least one by the arithmetic--harmonic mean inequality. Integrate and rescale. Comparing first-order terms proves \eqref{norm} for $K$. For a simple polygon its convex hull has no larger norm perimeter by the triangle inequality in cyclic order (alternating connections inside a disk would intersect). For general walks split at crossings and overlap endpoints, decompose the balanced directed multigraph into simple cycles and backtracks, and use additivity of signed area and the sum-of-squares bound.
+
+For a positive simple $p$-gon with cyclic vertices $v_i$ and steps $s_i$, put
+$w_i=L^{-1}\sum_{a=0}^{L-1}v_{i+a}$. Every averaged step belongs to $B$. Call a window bad if its $L$ steps are not confined to two adjacent directions. If there are $b$ bad windows then
+\[
+\mathcal A(w)\le c_R(p-b/(2L-1))^2.
+\]
+Indeed each original functional scores at most one per step with at least one nonpositive score on a bad window. A cut functional scores $2L/(2L-1)$ on one direction and at most $L/(2L-1)$ elsewhere. At most $L-1$ steps maximize it. With exactly $L-1$ maximizers in a bad window the remaining score is nonpositive. With at most $L-2$ the same bound $1-1/(2L-1)$ on the average follows.
+
+The crucial point is to charge the area lost by smoothing to these same bad windows. Put $D_j=\sum_i\det(s_i,s_{i+j})$. Then
+\[
+\mathcal A(v)-\mathcal A(w)=\frac1{2L^2}\sum_{j=1}^{L-1}(L-j)^2D_j.
+\]
+In fact, by expanding the shift-invariant quadratic form of signed area, the difference equals $L^{-2}\sum_{k=1}^{L-1}(L-k)\mathcal A(S^kv-v)$ for cyclic shift $S$. The latter polygon has vertices $\sum_{a<k,\ a\ge0}s_{i+a}$ and edges $s_{i+k}-s_i$, hence area $(D_k+2\sum_{1\le j<k}D_j)/2$. Interchanging sums gives the identity.
+
+Measure turns in units of $60^\circ$. In a good window the determinant at lag $j<L$ equals the sum of the intervening $j$ turns. In a bad one the discrepancy is at most $2j+1$ since immediate reversal is impossible. Total turn six gives $D_j\le6j+(2j+1)b$. Thus
+\[
+\mathcal A(v)\le c_R(p-b/(2L-1))^2+(L^2-1)/4+C_L b,\qquad
+C_L=\frac{\sum_{j=1}^{L-1}(L-j)^2(2j+1)}{2L^2}.
+\]
+Since $b\le p$, the bound is at most $c_R p^2+(L^2-1)/4$ once
+$c_Rp(2/(2L-1)-1/(2L-1)^2)\ge C_L$.
+
+\subsection{Closing at every perimeter}
+Let $a=\floor{R/2}$. Starting at $m(L,-2L)$ take
+\[
+(e^a f e^{R-a})^m(f^a e f^{R-a})^m
+\]
+and complete the walk by five successive $60^\circ$ rotations of this section around zero. The endpoint $m(2L,-L)$ is the rotated start. Both $2x+y$ and $x+2y$ increase strictly on the section, with the first positive and the second negative in its interior. The six open sectors are disjoint. At joins at most $R$ equal steps meet. Replacing the repeated words by chords preserves total area because interchanging $e,f$ reverses the signed error. The two chords meet at $G_0=m(2R+1,-2R-1)$. Taking determinants with the endpoints gives total area $6L(2R+1)m^2=c_Rp_0^2$, $p_0=12Lm$.
+
+Write $p=p_0+b$, $0\le b<12L$, reducing $m$ by one if $b=1$ so that now $b=12L+1$ in that case. Write $b=2t+3\epsilon$ with $\epsilon\in\{0,1\}$. At the corresponding junctions $G_i$ in sections $0,3$ insert $t$ alternating local steps beginning with $f$. Then if $\epsilon=1$ append one local $e$ at the junctions in sections $1,3,5$. Opposite insertions cancel and the other three steps sum to zero. The preceding $R-a$ copies of $e$ and following $a$ copies of $f$ can each absorb one extra step. Internal equal pairs have length at most two. Adjacent sections project strictly increasingly on their common direction, hence cannot intersect again. Nonadjacent chord sections are disjoint compact sets at $m=1$, separated by distances growing linearly under dilation. The words and insertions displace them by only $O_R(1)$, proving simplicity for large $m$.
+
+In the step formula $\frac12\sum_{i<j}\det(s_i,s_j)$ the old--new terms are $\sum_i\det(G_i,\delta_i)$ for inserted displacements $\delta_i$, since the old steps sum to zero and $\sum_i\delta_i=0$. Each inserted step contributes $m(2R+1)$ and new--new terms are bounded. The area is $c_Rp_0^2+m(2R+1)b+O_R(1)=c_Rp^2+O_R(1)$, proving Theorem~\ref{iso}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line join=round]
+\definecolor{outer}{HTML}{184957}
+\definecolor{chord}{HTML}{BC5D22}
+\foreach \angle in {0,60,120,180,240,300}{
+\begin{scope}[rotate=\angle,x={(.158cm,0cm)},y={(.079cm,.136832cm)}]
+\path[fill=outer!7] (0,0)--(7,-14)--(10,-14)--(10,-13)--(13,-13)
+ --(13,-10)--(14,-10)--(14,-7)--cycle;
+\draw[outer,line width=.8pt] (7,-14)--(10,-14)--(10,-13)--(13,-13)
+ --(13,-10)--(14,-10)--(14,-7);
+\draw[chord,dashed,line width=.6pt] (7,-14)--(13,-13)--(14,-7);
+\fill[chord] (13,-13) circle[radius=1.1pt];
+\end{scope}}
+\end{tikzpicture}
+\caption{The construction for $R=6$ and $m=1$. In each sector the two dashed chords preserve the combined signed area of the two step words. The marked junctions are the insertion sites used to adjust the perimeter.}
+\end{figure}
+\subsection{Application to the outside of a tiling}
+Along any horizontal eastward stretch on the positive boundary the incident $U(i,0)$ pair with $D(i-1,0)$ or $D(i,0)$ after translation. Right pairing followed by left pairing reuses a triangle. Consecutive equal choices belong to one track. Thus there are at most three of each choice, giving $R=6$ by rotation. Here $C_7=69/14$ and the upper area estimate applies for $p\ge431$. For $h\ge7705$ we have $p^2\ge12A\ge24h$ by \eqref{budget} and $x=t-3h/2>0$ since $3\le p\le2x+2$. Therefore
+\[
+2h+x\le (13/168)(2x+2)^2+12 .
+\]
+The positive root gives Theorem~\ref{main}'s lower bound.
+
+\section{Joining four gaps at a time}
+We aim for an edge adjacency tree, so that the perimeter budget is fully used. Two adjacent rows will touch at many vertices but share no edge. A connector at just one end of each gap then suffices. Grouping four gaps lets the two ends change slope while still making the required connections.
+
+\subsection{Pieces and placement}
+Use $T=(-4,2),N=(2,1)$, and the half-turn $\sigma(x,y)=(-x,1-y)$. The following table in the earlier triangle convention specifies all pieces. A row $R_j[a,b]$ consists of $G+iT+jN$ for $a\le i\le b$ and $F+iT+jN$ for $a\le i<b$. The connectors are $P_0=P_{0a}\cup P_{0b}$, $P_1=J\cup(J+T+2N)$ and $P_2$. The tips $Z_u$ include $Z_0=\varnothing$.
+{\small
+\begin{verbatim}
+G    (0,0,1) (-1,1,1) (1,-1,1) (0,1,2) (-1,0,2)
+F    (-2,1,1)
+J    (0,2,1) (1,0,0) (1,1,0) (1,2,1) (2,-2,0) (2,-1,0) (2,0,0)
+P0a  (2,-2,0) (2,-1,1) (3,-3,1) (3,-1,1) (4,-3,0) (4,-2,1)
+     (4,-1,2) (4,0,1) (5,-1,1) (5,0,1) (6,-2,1) (6,-1,2)
+     (6,0,2) (6,1,1) (7,-1,0) (7,0,0) (7,1,1) (8,-1,0)
+P0b  (8,1,2) (8,2,1) (9,0,0) (9,1,0) (9,2,1) (10,0,0)
+P2   (-2,5,1) (-2,6,1) (-1,4,2) (-1,5,1) (0,2,1) (0,3,2)
+     (0,4,1) (0,5,2) (1,1,2) (1,2,2) (1,3,2) (2,-1,1)
+     (2,0,2) (3,-1,2)
+Z1   (-4,1,0) (-3,1,2) (-2,0,2) (-2,1,1)
+Z2   (-4,2,0) (-3,1,1) (-2,0,1) (-2,1,1)
+Z3   (-5,1,0) (-4,0,1) (-3,-1,1) (-3,0,1) (-3,1,1)
+     (-2,-1,0) (-2,0,1) (-2,1,1)
+\end{verbatim}
+}
+Take integers $r\ge1,m\ge2r+1,n\ge16$. Read $q_0,\ldots,q_{m-1}$ from $0^r1^{m-2r}2^r$. Set
+\[
+D_0=(0,0,0,0,0),\quad D_1=(0,1,1,2,2),\quad D_2=(0,1,2,3,4).
+\]
+Starting with $a_0=0$, put $a_{4i+j}=a_{4i}+D_{q_i,j}$ for $0\le j\le4$ with zero-based indices. Thus $a_{4m}=2m$. Put $w=n-1+2m$ and $b_j=w-a_{4m-j}$. Use all rows $R_j[a_j,b_j]$ for $0\le j\le4m$ and all
+\[
+ P_{q_i}+a_{4i}T+4iN
+\]
+together with the images of these connectors by $\iota=\sigma+wT+4mN$. This map reverses the rows since $\sigma G=G,\ \sigma F=F-T$. The lengths in columns $\ell_j=b_j-a_j+1$ satisfy $\ell_{4i}\ge n$ by concavity at multiples of four with equal endpoint lengths. Each end changes by zero or one per row, hence $\ell_j\ge n-3$.
+
+\subsection{Why the local tests suffice}
+Write $\alpha=x+2y,\ \beta=x-2y$. Translation by $iT+jN$ adds $(4j,-8i)$ to these values, and $\sigma$ sends them to $(2-\alpha,-2-\beta)$. The following small tables may be checked directly with the triples above. For reproducibility \texttt{blocks.py} implements the tests \texttt{finite} and \texttt{local}. In each union require distinct triangles, index sides by their two endpoints to count common edges, and intersect vertex sets for point counts. For track tests form a graph on sides joining opposite sides of a tile, and require components with two or four vertices. For deletion test connectivity through common vertices after each removal.
+
+\paragraph{Row contacts.}
+The $\alpha,\beta$ ranges are $[-2,4],[-6,4]$ for $G$ and $[0,2],[-7,-3]$ for $F$. Thus contacts require row and column differences at most one. A row of length $\ell$ has $6\ell-1$ tiles, $12\ell$ vertices and $6\ell-2$ common edges and is an edge tree. Indeed each $G$ has two triple runs and each $F$ makes another using different outer tiles at its two ends, with successive links using different tiles of their shared star $G$. Checking one, two and three columns gives the counts and the repeated junction.
+
+Adjacent rows share no edges or triangles. Relative to a lower $G$ at zero, the upper $G$ in the same column meets it at $(1,1)$ and the next at $(-2,2),(-1,2),(0,2)$. The only additional types of contact are from lower $G$ to upper $F$ of the same column at $(0,2)$ and from lower $F$ to upper $G$ one column later at $(-2,2)$. Both are already counted since $F$ requires the next star. Translates of the listed star contacts are distinct. Two rows restricted to the same two consecutive columns together pass the deletion test.
+
+\paragraph{Ends.}
+In the following table $v,s'$ count vertices and internal common edges of the piece, $c$ counts vertices shared with the row union. Each parenthesis lists the relative rows touched by one edge component, by one edge each on their first stars. Each such component is a tree.
+\[
+\begin{array}{c|rr|rrrr|l}
+ &\alpha&\beta&t&v&s'&c&\text{attachments}\\\hline
+P_0&[-3,15]&[1,11]&24&46&22&16&(0,1,2),(3)\\
+P_1&[-2,15]&[-15,7]&14&31&12&14&(0,1),(2,3)\\
+P_2&[0,12]&[-17,8]&14&29&13&9&(0,1,2)
+\end{array}
+\]
+Only relative rows $-1$ through 4 can meet a piece by $\alpha$. In rows 0 through 4 use $R_j[D_{q,j},5]$ since $\beta$ excludes all subsequent columns. Row $-1$ if present starts at zero except after type 2, when the current type is also 2 and it starts at $-1$. It misses in the first case and shares only $(2,-1)$ already counted on row zero in the second. Type 2 misses row 4. With rows 0 through 3 up to column 5 each connector passes both the track and deletion tests. Extension cannot change these local tracks since all new contacts of the piece are on first stars and their row links are already included. The two ends are separated by more than a track length.
+
+Only consecutive pieces at the same end can meet by $\alpha$. Intersecting $P_q$ with $P_{q'}+D_{q,4}T+4N$ for $qq'=00,01,11,12,22$ gives respectively $2,1,1,0,0$ vertices, none on the rows, with no common edge or overlap. For opposite ends the $\alpha$ ranges require $i+j\le m$ for an intersection of piece $i$ with the image of piece $j$ (the smallest sum of lower endpoints is $-6$ and $2+16(m-i-j)$ must be in range). The base columns then differ by at least $w-a_{4(m-i)}-a_{4i}\ge n-1$, separating their $\beta$ ranges.
+
+At the first end the gap connections are $1100,1010,1100$ for the three types. The reversed word at the other end interchanges types 0 and 2 and reverses each gap mask. Thus every gap is connected exactly once. Each piece contributes two more shared edges including attachments than its tile count. The whole edge graph is connected with $s=t-1$.
+
+For deletion connectivity, take every two-column window in the common interval of each pair of successive rows. Consecutive windows overlap in a star, and the two intervals on an intermediate row $j$ are $[a_j,b_{j-1}]$ and $[a_{j+1},b_j]$. They overlap by several columns and cover every link. The first and last rows are covered since $a_0=a_1$ and $b_{4m}=b_{4m-1}$. Joining the connector windows now preserves deletion connectivity because each overlaps the rows in more than one tile.
+
+\subsection{Counting and adjusting the residue}
+Put $\Lambda=\sum_j\ell_j$. Summing the starting columns at group boundaries gives $\sum_{i<m}a_{4i}=m(m-1)-2r(m-r)$. The first four offsets sum to $0,4,6$ respectively. Including the final start $2m$ gives
+\[
+\Lambda=(4m+1)n-2m+16r(m-r)+4r.
+\]
+For two successive rows with start and end increments $d,e'$ the equal-column and shifted contacts total $\ell_j-d$ and $3(\ell_j-1+e')$. Summed over all gaps this is $4(\Lambda-n)-8m$. Each end contributes $30r+17(m-2r)+20r$ new vertices before subtracting $2(r-1)+1+(m-2r-1)=m-2$ shared between consecutive pieces. Thus the untrimmed counts are
+\[
+\begin{aligned}
+t_0&=6\Lambda+24m+20r-1,& V&=8\Lambda+4n+40m+32r+4,\\
+h_0&=2t_0+2-V=16mn+64r(m-r)+24r-4,\\
+t_0-\tfrac32h_0&=6n+12m+8r+5 .
+\end{aligned}
+\]
+Shorten row zero at its far end by $d\ge4$ columns, keeping $n-d\ge16$. Row one originally ends one column later, so the contacts decrease from $4n$ to $4(n-d)$. The far type 2 piece misses this row. Thus $6d$ tiles and $8d$ vertices disappear, losing $4d$ holes. The first window interval still covers the shortened row, and row one is covered through its other neighboring pair.
+
+Add $Z_u+(n-d-1)T$ for $0\le u\le3$. Its local ranges $[-5,3],[-10,1]$ allow contact only with rows zero and one among the rows, in relative columns $-2$ through 2. The starting pieces are far away and the reflected type 2 base column is $n-1+4$, so $\beta$ separates it too. Against $R_0[-2,0]$ and $R_1[-2,2]$ the nonempty tip shares one edge with the last star only, passes deletion with that star and the track test with the lower row. Its new tile and shared-edge counts both equal $z_u=(0,4,4,8)_u$, with $2z_u-u$ new vertices. Consequently
+\begin{equation}\label{adjust}
+h=h_0-4d+u,\qquad t-\tfrac32h=6n+12m+8r+5+z_u-\tfrac32u .
+\end{equation}
+
+\section{Reaching every sufficiently large integer}
+For fixed $6n+12m+8r$ the quadratic part of $h_0$ is maximized at $n:m:r=2:3:1$, by completing squares. Use
+\[
+x=\sqrt{h/224},\quad r=\floor{x},\qquad
+L=\ceil{\sqrt{(h+64r^2-24r+38)/2}}-4r .
+\]
+For $r\ge121$ comparison at $224r^2\le h<224(r+1)^2$ gives $8r\le L\le8r+9$. Write $L+4r=4m_0+y$, $0\le y<4$. Put $m=m_0-v,n=L-2m$. Then
+\[
+D(v)=h_0-h=2(L+4r)^2-64r^2+24r-4-2(y+4v)^2-h .
+\]
+Rounding gives $16\le D(0)<48r+70$ by bounding the ceiling error in twice the square by $4(L+4r)-2$. Choose the greatest nonnegative integer $v$ with $D(v)\ge16$. Since the drop is at least $32v^2$, $v\le1.3\sqrt r$. The next drop is $16(y+4v)+32$, so $D(v)<96+64v$. Set $d=\ceil{D(v)/4}$ and $u=4d-D(v)$. Then $d\ge4$, $0\le u\le3$,
+\[
+m\ge3r-v\ge2r+1,\qquad n-d\ge2r-14v-24\ge16.
+\]
+Finally
+\[
+\left(\frac{28x+8r}{3}\right)^2-(112x^2+32r^2-12r+19)
+=12r-19-\tfrac{224}{9}(x-r)^2>0 .
+\]
+Thus $6L+8r\le56x+6$. Since $z_u-3u/2\le7/2$, \eqref{adjust} gives the stated upper bound.
+
+\paragraph{Reproduction.}
+Unpack \texttt{Lozenges\_and\_Holes.zip}, enter its directory and run \texttt{python3 verify.py} with assertions enabled, Python 3.10 or later and a GCC-compatible C++17 compiler. The script tests the witnesses and contact tables, builds the contour search in a temporary directory, and rechecks the sixteen distinct representatives across the ten rows of Lemma~\ref{small}. The isoperimetric argument and integer choices require no computation.
+\begin{thebibliography}{9}
+\bibitem{Bus} H. Busemann, \emph{The isoperimetric problem in the Minkowski plane}, reprinted in \emph{Selected Works II}, 329--337, Springer, 2018. \url{https://doi.org/10.1007/978-3-319-65624-3_23}.
+\bibitem{MR} G. Malen and \'E. Rold\'an, \emph{Polyiamonds attaining extremal topological properties, Part II}, Geombinatorics 30 (2020), no. 2, 63--76. \href{https://arxiv.org/abs/1906.08447}{arXiv:1906.08447}.
+\bibitem{B} S. R. Blackburn, \emph{Tredoku patterns}, Electron. J. Combin. 33 (2026), no. 3, P3.58. \url{https://doi.org/10.37236/13659}.
+\bibitem{R} M. Ridout, \emph{Professor Preece's tredoku tilings}, preprint (2025), \href{https://arxiv.org/abs/2511.12680}{arXiv:2511.12680}.
+\end{thebibliography}
+\end{document}

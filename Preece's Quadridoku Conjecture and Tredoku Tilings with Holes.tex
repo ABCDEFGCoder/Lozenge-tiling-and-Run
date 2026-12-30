@@ -1,0 +1,370 @@
+\documentclass{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\author{Zixuan Ye \and GPT-6.3 Astra}
+\date{December 2026}
+\title{\textbf{Preece's Quadridoku Conjecture and\\ Tredoku Tilings with Holes}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the two parts of Preece's conjecture on the numbers of tiles and runs in hole-free quadridoku tilings. A boundary turn identity reduces the entire upper extremal problem to three finite exclusions. The three extremal parameter pairs give respectively one, two and thirteen congruence classes. We also determine all pairs for tredoku tilings required to have a hole. Every attainable pair admits a realization with exactly one hole. The proofs combine infinite constructions with finite computer-assisted lemmas.
+\end{abstract}
+\tableofcontents{}
+\section{Two existence problems}
+Consider a finite edge-connected collection of unit lozenges with angles $60^\circ,120^\circ$ meeting edge to edge with disjoint interiors. Two tiles may also meet at a vertex. Cross a tile from the midpoint of an edge to that of its opposite edge and continue across shared edges, maximally in both directions. A \emph{run} is such a track of length at least two, counted without orientation. We require every run to have length $k$ and require the remaining tiles after deletion of any tile to be connected by vertex contacts (edge contacts included). A hole is a bounded complementary component of the closed union. We use the puzzle convention of at least five tiles. Write $(t,r)$ for the numbers of tiles and runs.
+
+Blackburn \cite[Theorem 6]{B} settled Preece's original existence problem for $k=3$ without holes. Ridout \cite[Sections 7--10]{R} recorded Preece's conjecture for $k=4$, established bounds and several cases, and asked how requiring a hole changes the problem for $k=3$. We follow the definition of a leaf by membership in just one run, which continues to work when holes are present \cite[Section 9]{R}. The distinction matters because a tile can lie between two neighbors along its only run if its two free sides face different boundary components.
+\newpage
+\begin{theorem}[Preece's conjecture, {\cite[Conjecture 7.1]{R}}]\label{four}
+For $k=4$ without holes take all integral pairs with
+\[
+r\ge3,\qquad \max(9,2r)\le t\le\floor{(5r+1)/2}.
+\]
+Remove $(9,4),(10,4),(10,5),(11,5),(18,9),(22,11)$ and adjoin $(9,3),(11,4),(16,6)$. This gives exactly the spectrum.
+\end{theorem}
+\begin{theorem}\label{three}
+For $k=3$ with at least one hole take $r\ge3$ and $\ceil{3r/2}\le t\le 2r+1$ and remove
+\[
+\begin{gathered}
+(5,3),(6,4),(7,4),(8,5),(9,6),\\
+(11,7),(12,8),(14,9),(15,10),(18,12).
+\end{gathered}
+\]
+The resulting spectrum is unchanged if exactly one hole is required. In particular a leafless example with a hole exists precisely for even $r\ge14$.
+\end{theorem}
+The last assertion answers the explicit question in \cite[Section 9.1]{R}. Equivalence here concerns parameter pairs only. We do not prescribe a larger number of holes. For Theorem~\ref{four} the difficult upper boundary has no a priori size cutoff. We locate at most two units of a nonnegative turn deficit, and force every extreme point to be near them. A different obstruction at the lower boundary explains why forgetting geometry is costly. There are regular chord diagrams for both disputed leafless parameter pairs, but none admits consistent lattice directions. For Theorem~\ref{three} we use the cycle rank of the edge adjacency graph to separate two independent extensions of a seed. Section~\ref{audit} identifies the finite checks.
+
+\section{Tracks, disks and the two exceptional leafless cases}
+Edge propagation puts all vertices in the triangular lattice. Tracks crossing parallel sides are strictly monotone in the normal coordinate. Any two tracks intersect at most once. Indeed choose signed unit edge directions $A,B$ at $120^\circ$, put $C=-A-B$ and write coordinates in the basis $A,B$. Orient tracks crossing $A,B$ respectively so that their steps are $B,-C$ and $A,-C$, respectively. Both increase $x+y$, whereas $y-x$ is nondecreasing on the first and nonincreasing on the second, strictly so near a crossing. Tracks of one family are disjoint.
+
+A tile on just one run is a leaf. Every tile belongs to at least one run. Counting memberships and shared edges gives, for the number $\lambda$ of leaves, the number $s$ of shared edges and total perimeter $p$,
+\[
+\lambda=2t-kr,\qquad s=(k-1)r,\qquad p=4t-2s=2r+2\lambda.
+\]
+With $V$ distinct vertices the hole count is $1+3t-s-V$ by Euler's formula. The edge skeleton is 2-connected, since each successive tile cycle can be added along at least one edge and deletion of one vertex preserves connectivity. Thus every facial boundary is simple. Without holes the union is a disk. A leaf with two opposite shared edges is then impossible. The segment joining the midpoints of its two exposed sides separates the disk and deleting the leaf leaves its two neighbors on opposite sides. Hence every interior tile of a run lies on another run.
+
+For $k=4$ this forces $r\ge3$. With $a,b,c$ runs of the three types,
+$4r-t\le ab+bc+ca\le\floor{r^2/3}$ by counting crossings as in \cite[Proposition 8.4]{R}. This gives $t\ge9,11,12$ for $r=3,4,5$ respectively. Also $t\ge2r$.
+\begin{lemma}\label{chords}
+Neither $(18,9)$ nor $(22,11)$ occurs in Theorem~\ref{four}.
+\end{lemma}
+\begin{proof}
+Here $\lambda=0$. Match the $2r$ track endpoints numbered counterclockwise from zero. Chords cross precisely for alternating endpoints, by separation and the single-crossing property. An open arc between mates contains $4+2u$ endpoints where $u$ chords lie entirely inside. A shortest such arc contains no whole chord, so root at $(0,5)$.
+
+Write $d_i$ for the counterclockwise boundary edge direction at the earlier end of chord $i$, in units of $60^\circ$, fixing $d_1=0$. If $i=(u,v), j=(a,b)$ with $u<a<v<b$, then $d_j-d_i$ equals 1 or 2 modulo 6. Indeed with orientations from earlier to later, the second track crosses from right to left of the first. For initial edge vectors $U,V$ the crossing tangents are $\epsilon V,-\epsilon U$ with $\epsilon=\operatorname{sgn}\det(U,V)$, since each enters to the left of its edge. Their determinant is positive and equals $\det(U,V)$.
+
+Here is the complete finite test, with chords in order of insertion. The columns count rooted matchings of degree four and their admissible direction assignments.
+\begin{verbatim}
+visit(M):
+    if all endpoints paired:
+        if every degree is four:
+            count M and recursively assign directions 0,...,5
+            in order, enforcing the rule against earlier chords
+        return
+    a = first free endpoint
+    for each free b with b-a odd and 5 <= b-a <= 2r-5:
+        append (a,b)
+        skip recursion if a degree exceeds 4 or a chord (u,v)
+          contains more than (v-u-5)/2 whole chords
+        otherwise visit the enlarged matching
+        undo append
+\end{verbatim}
+Starting with the root, the counts are $(8,0)$ for $r=9$ and $(79,0)$ for $r=11$ (\texttt{count} in \texttt{verify.py}). All prunings are necessary by the open-arc count.
+\end{proof}
+
+\section{Concentrating the boundary deficit}
+Traverse the disk boundary counterclockwise. Each leaf contributes three consecutive exposed edges. Mark their two intermediate corners in order. The occupied sectors are consecutive at a boundary vertex, so these corners belong only to the leaf. Their exterior turns sum to 3 in units of $60^\circ$. There are $2r$ ordinary corners.
+
+\begin{lemma}\label{charge}
+There are nonnegative integral charges $c(v)$ with $\sum c(v)=2(r+3-\lambda)$.
+\end{lemma}
+\begin{proof}
+A string of negative turns contains at most one $-2$. Otherwise two successive $-2$ turns separated by $j$ turns of $-1$ give a closed subwalk. With $\zeta=\exp(\pi i/3)$ its edge sum after rotation is
+$1+\sum_{i=0}^j\zeta^{-2-i}+\zeta^{-4-j}=0$ by geometric summation. This contradicts simplicity, or, for the whole walk, total turn 6.
+
+Let $q$ record whether the preceding unbroken string of negative turns has seen $-2$. It is well defined since there is a positive turn. Use the following table with outgoing state $q'$ and turn $u$.
+\[
+\begin{array}{lcc}
+\hline
+\text{corner}&q'&c\\\hline
+\text{ordinary},\ u=-2\ (q=0)&1&0\\
+\text{ordinary},\ u=-1&q&0\\
+\text{ordinary},\ u\ge0&0&u+1-q\\
+\text{first mark}&0&1-q\\
+\text{second mark}&0&0\\\hline
+\end{array}
+\]
+At ordinary corners $c=u+1+q'-q$. The marks contribute $1+q'-q$ and $q'-q$ respectively. Summing yields $6-3\lambda+2r+\lambda$. Set all other charges to zero.
+\end{proof}
+This proves the bound of \cite[Proposition 8.3]{R} and gives $t\le\floor{(5r+3)/2}$ for $k=4$. At equality the total charge is zero for odd $r$ and two for even $r$.
+
+Use coordinates in the basis $1,\zeta$ and write $D_j=\{(x,y):\max(|x|,|y|,|x+y|)\le j\}$. The following lemma is computer-assisted. Its proof and the final bounded search are given together below.
+\begin{lemma}\label{local}
+Translate the lexicographically greatest vertex to zero, comparing $x$ first. For a hole-free quadridoku tiling consider the two tests
+\[
+\text{(A)}\ \sum_{D_6}c=0,\qquad
+\text{(B)}\ \sum_{D_{10}}c\le1 .
+\]
+Passing either test forces congruence to template 1 of \texttt{boundary.py}, of size $(9,3)$.
+\end{lemma}
+For any other extremal tiling let $a,b$ carry the two units, possibly coincident. Rotate so that any prescribed $f\in\{\pm x,\pm y,\pm(x+y)\}$ is the first coordinate. Charges are rotation invariant. At a lexicographic extreme there must be at least one unit within six steps and both within ten. Thus every vertex satisfies
+\begin{equation}\label{cut}
+f(v)\le \min\{f(a)+10,f(b)+10,6+\max(f(a),f(b))\}.
+\end{equation}
+Translate $a$ to zero and rotate $b$ into the nonnegative quadrant. The whole tiling lies in $D_{10}$ and $\min(x,y,x+y)\ge-6$.
+
+\begin{proposition}\label{top}
+The complete list at the upper bound has the following counts. Incidence isomorphisms preserve vertices, edges, faces and all incidences. The last column also allows flips of the three tiles of a unit regular hexagon.
+\[
+\begin{array}{c|rrrr}
+(t,r)&\text{congruence}&\text{incidence}&\text{regions up to congruence}&\text{incidence and flips}\\\hline
+(9,3)&1&1&1&1\\
+(11,4)&2&2&1&1\\
+(16,6)&13&7&7&4
+\end{array}
+\]
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\definecolor{sea}{HTML}{B2D9D6}
+\definecolor{bay}{HTML}{75B3BA}
+\definecolor{fog}{HTML}{DEEDF2}
+\definecolor{ink}{HTML}{183E52}
+\definecolor{amber}{HTML}{F5C46C}
+\begin{minipage}[b]{0.31\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.53,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {1/0,2/-1,3/-3}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {0/0,2/-1,3/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {1/-2,1/-1,2/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small $(9,3)$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.53,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {0/0,0/2,1/1,2/0,3/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {2/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {0/1,1/-1,1/0,1/2,3/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small $(11,4)$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.53,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {0/0,0/1,1/0,2/-1,3/-2,3/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {2/2,2/3,3/0,3/2}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {0/3,1/-1,1/1,1/2,2/0,4/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small $(16,6)$}
+\end{minipage}
+\caption{One representative at each extremal pair $(t,r)$, in the order of templates 1, 2 and 4. Shading distinguishes the three tile orientations.}
+\label{fig:top}
+\end{figure}
+
+\begin{proof}[Proof of Lemma~\ref{local} and Proposition~\ref{top}]
+We describe the three unsatisfiable formulas produced by \texttt{formula} in \texttt{boundary.py}. For A and B we need only that a true counterexample restricts to a satisfying assignment. For C use the localization above and exclude the remaining templates. No connectedness assertion about arbitrary satisfying assignments is needed.
+
+\paragraph{Tile variables.}
+Take all unit triangles incident to a vertex in $D_j$, $j=6,10,10$ respectively, and their edges. Require the origin to be occupied. For A and B forbid triangles with any vertex lexicographically above zero. Leave the exterior open. In C forbid triangles leaving the bounded region just obtained. For each triangle record occupancy, for each edge whether it is a short diagonal $M$ or a common side $S$. An occupied triangle has exactly one matched edge. Across an edge with both triangles occupied exactly one of $M,S$ holds, and otherwise neither holds. Auxiliary variables referring outside the window can always take their true values.
+
+\paragraph{Runs.}
+Direct each shared side from its lesser to its greater endpoint. Give it exactly one label from $1,2,3$, the number of tiles to its right along the run. For opposite sides $i,j$ of a selected tile, let $R(i,j)$ count tiles beyond $i$ away from $j$, using the label or its complement in 4 according to the side. If $i$ is shared and $R(i,j)\le2$, then $j$ is shared with $R(j,i)=3-R(i,j)$. Otherwise for a shared $i$ of count 3, $j$ is exposed. Apply this in both directions on both pairs. Forbid zero shared sides and exactly two opposite shared sides.
+
+\paragraph{Boundary states.}
+At each tested vertex forbid alternating occupancy on any four cyclically ordered sectors. For an occupied interval $[a,b)$ of $h=1,\ldots,5$ sectors between rays $\zeta^a,\zeta^b$ the incoming edge comes from $B=v+\zeta^b$ and the outgoing edge goes to $A=v+\zeta^a$. Use turn $3-h$ and an edge bit for the state. Empty and full fans have charge zero. For $h>2$ the corner is ordinary. For $h=1$ the rhombus with fourth vertex $H=v+\zeta^a+\zeta^b$ is forced. For $h=2$ test $M_{vH}$ to distinguish that rhombus from two tiles, the latter giving an ordinary corner. In the single tile case both $BH,AH$ shared gives an ordinary corner, only $BH$ shared a first mark, only $AH$ shared a second. Encode the table of Lemma~\ref{charge} by implications under these cases, with three bits for $c\ge1,2,3$.
+
+\paragraph{Counting and blocking.}
+Limit the total number of true charge bits to $0,1,2$ respectively. Prefix counters propagate a threshold already met, or a threshold one higher upon a true bit, forbidding overflow. For C require a first bit at zero and a second unit at an allowed $b$, using \eqref{cut}. A threshold bit for $f$ at level $l$ is implied by occupancy reaching that level and implies all lower levels. Forbid the first level above \eqref{cut} when at most 10. All such bits admit their literal geometric interpretations.
+
+For each selected placement $L$ of a known template add
+\[
+\bigvee_{e\text{ short diagonal in }L}\neg M_e
+\quad\lor\quad\bigvee_{s\text{ outer side of }L}S_s .
+\]
+Falsity forces the whole template as an edge component, hence the whole tiling. A and B block only copies of template 1. C blocks copies of templates 2--16. The choice of placements need not itself be exhaustive.
+\[
+\begin{array}{c|rrrr}
+ &\text{variables}&\text{clauses}&\text{blocks included}&\text{verified additions}\\\hline
+ A&3783&49202&4&11939\\
+ B&9972&127718&4&106922\\
+ C&11030&140601&88&333343
+\end{array}
+\]
+The text traces are checked by \texttt{propagate.cpp}. Each signed integer denotes a literal, zero ends a clause, and a leading \texttt{d} denotes deletion.
+\begin{verbatim}
+load the generated clauses and propagate forced units
+for each trace record until root contradiction:
+    on deletion forget the indicated clause if present
+    on addition D temporarily falsify all literals of D
+        propagate units, requiring contradiction
+        undo temporary assignments, insert D and propagate
+reject if no root contradiction is reached
+\end{verbatim}
+The three text files are translations into signed decimal literals of proof traces originally produced with CaDiCaL 1.9.5. The table counts additions through the first root contradiction, excluding deletions. The checker uses watched literals for propagation. A forced unit at the root is necessary in every model. Accordingly each accepted addition is a consequence and forgetting cannot manufacture unsatisfiability. The three root contradictions prove the exclusions in order.
+
+\paragraph{Checking the survivors.}
+The list \texttt{DATA} specifies short diagonals $(v,v+\zeta^j)$ by $(x,y,j)$. Take both incident triangles and check disjointness, connectivity, deletion, Euler's count and opposite-side paths directly. For congruence minimize over the twelve lattice symmetries and translation of the first endpoint to zero, using triangle sets instead for regions. These symmetries suffice since one boundary edge fixes the lattice directions. For incidence choose a face, starting corner and sense, traverse faces breadth first in side order, entering neighbors along the reversed common edge, numbering vertices on first encounter. The least list of ordered face records over all starts is complete since a rooted incidence map propagates across edges and equal lists specify a bijection. The only nonsingleton incidence classes are $\{4,5,9,10\}$ and $\{6,7,8,11\}$. Exchanging alternate radial diagonals gives distinct-template edges
+$(2,3),(4,6),(5,7),(8,10),(9,11),(12,13),(14,15)$.
+Such flips preserve lengths since the same three through tracks each traverse two tiles there. The counts follow.
+\end{proof}
+
+\section{Filling the quadridoku interval}
+Let $e,f$ be the basis vectors at $60^\circ$. Put $d=t-2r$. The main interval ends at $d=\ceil{r/2}$. We give a formula for its wide part and use only a finite set of pieces for the four lowest values.
+
+\subsection{A strip with independent deletions}
+For $r\ge7$ put $m=\floor{r/2}$ and $h=\ceil{r/2}$. For $4\le d\le h$ take the cells with corners $(i,j)$ and sides $e,f$ satisfying
+\[
+0\le i<m,\quad 0\le j<h,\quad -2\le i-j\le1.
+\]
+Delete any $d-4$ of the $h-4$ cells
+$A_j=(j+1,j)$ for $2\le j\le h-4$ and, if $h\ge5$, $B=(m-4,m-2)$. Each is extreme in both its row and its column. The surviving intervals have lengths between two and four, as follows from the original row and column lengths
+\[
+\min(m-1,j+1)-\max(0,j-2)+1,\quad
+\min(h-1,i+2)-\max(0,i-1)+1
+\]
+by subtracting the indicated deletions. Rows $j,j+1$ still overlap in column $j$, so successive rows attach along intervals, making a disk.
+
+Denote the two exposed ends of row $j$ by $R_j^-,R_j^+$ in increasing $i$ order, and those of column $i$ by $C_i^-,C_i^+$ in increasing $j$ order. Extrude each indicated edge along the specified vector to attach a leaf.
+\[
+\begin{array}{llll}
+\hline
+\text{condition}&\text{end}&\text{vector}&\text{new vertices}\\\hline
+\text{always}&R_0^-&-e&(-1,0),(-1,1)\\
+ &R_0^+&e-f&(3,-1),(3,0)\\
+ &R_1^+&e-f&(4,0),(4,1)\\
+ &C_0^-&-f&(0,-1),(1,-1)\\
+ &R_{m-1}^-&f-e&(m-4,m),(m-4,m+1)\\
+h=m&C_{m-1}^-&e-f&(m,m-3),(m+1,m-3)\\
+ &C_{m-1}^+&f&(m-1,m+1),(m,m+1)\\
+ &C_{m-2}^+&f-e&(m-3,m+1),(m-2,m+1)\\
+h=m+1&R_m^-&f-e&(m-3,m+1),(m-3,m+2)\\
+ &R_m^+&e&(m+1,m),(m+1,m+1)\\
+ &C_{m-1}^+&f&(m-1,m+2),(m,m+2)\\
+A_j\ \text{deleted}&R_j^-&f-e&(j-3,j+1),(j-3,j+2)\\
+ &C_{j+1}^-&e-f&(j+2,j),(j+3,j)\\
+B\ \text{deleted}&R_{m-2}^+&e&(m+1,m-2),(m+1,m-1)\\
+ &C_{m-4}^+&f-e&(m-5,m-1),(m-4,m-1)\\\hline
+\end{array}
+\]
+Blank conditions repeat the preceding one. For $m=h=4$ replace the third line by $R_1^-,f-e,(-1,2),(-1,3)$. The length formulas show that the eight fixed leaves fill the original shortages and each deletion creates exactly the two additional shortages filled in the table.
+
+For disjointness, core vertices have $0\le x\le m$, $0\le y\le h$, $-3\le x-y\le2$. Only $(j+2,j)$ and $(m-4,m-1)$ among the listed new vertices can pass these tests and each belongs only to the corresponding deleted cell in the original core. The new vertices are pairwise distinct by the table. In particular the variable left pairs have $x=j-3$, $3\le y\le h-2$, and the variable right pairs have $y=j$, $x=j+2,j+3$, disjoint from each other and from the fixed and $B$ pairs by the index bounds. Each triangle of a leaf contains a new vertex. Consequently there is no overlap and no unintended edge contact. Adding the leaves preserves the disk. At a core tile each neighbor in one direction touches every neighbor in the other at a corner, so deletion preserves point connectivity. There are $m+h=r$ runs and $2d$ leaves.
+
+\subsection{Finite pieces and a seam lemma}
+For the remaining constructions let $U(x,y)$ be the triangle with vertices $(x,y),(x+1,y),(x,y+1)$ and $D(x,y)$ the complementary triangle of that cell. A triple $(x,y,c)$, $c=0,1,2$, pairs $U(x,y)$ with $D(x-[c=1],y-[c=2])$, where brackets denote indicators.
+
+If two pieces meet exactly along an edge, tracks ending on it concatenate and all other tracks persist. Hole counts add by Euler's formula. Assume both pieces satisfy deletion connectivity and on each side the tile at the seam has an edge neighbor there across a side adjacent to the seam. Then deleting that tile leaves its neighbor touching the other piece at a seam vertex. Other deletions preserve the seam. This proves the gluing rule, also for chains with distinct joining tracks and no nonconsecutive contacts.
+
+Here and below named arrays specify finite lists of triples in \texttt{verify.py}. The finite piece tests are as follows. Check unique triangle use, form the two contact graphs by indexing tiles by edges and by vertices, test edge connectivity and every single deletion in the vertex graph, and count holes by Euler. Connect opposite sides of each tile in a graph on unit edges. Components with $l+1$ vertices are length-$l$ tracks. Test that indicated seams are ends of distinct tracks and satisfy the neighbor condition. Test prescribed intersections by common vertices and by disjoint triangle sets. This is implemented in \texttt{parts}, \texttt{module} and \texttt{meet}.
+
+Write $E_i=[(i,i),(i+1,i)]$. For $0\le d\le3$ use the following verified data (\texttt{check\_four}).
+\begin{itemize}
+\item For $3\le r<13-d$ every required main-interval pair has a direct witness in \texttt{SMALL4}.
+\item Each cap $A_{q,v}=\mathtt{CAP4}[q,v]$ has $q$ four-tracks, $2v$ singletons and one two-track at $E_0$, with $y\ge-2$. The middle piece $L=\mathtt{MID4}$ has seven four-tracks and two two-tracks at $E_0,E_4$, with $0\le y\le4$. All have zero holes.
+\item For each $13-d\le r_0\le20-d$, \texttt{PAIR4} supplies two caps with $q+q'+1=r_0,\ v+v'=d$. Turn the first by $(x,y)\mapsto(1-x,-y)$. It meets the second or $L$ precisely at $E_0$. The middle piece meets its own or the second cap's translate by $(4,4)$ precisely at $E_4$. The turned cap misses the second translated by $(4,4)$.
+\end{itemize}
+Write $r=r_0+8m$, $m\ge0$, for $r\ge13-d$. Between the turned cap and the second cap translated by $(4m,4m)$ insert $L+(4i,4i)$ for $0\le i<m$. Height bounds separate all remaining nonadjacent pairs. The seams give $m+1$ runs, bringing the total to $q+q'+7m+m+1=r$, with $2d$ leaves. This covers the rest of the interval and completes Theorem~\ref{four}.
+
+\section{Requiring a hole in a tredoku tiling}
+Here $k=3$. Since $s=2r\ge t-1$ we have $\ceil{3r/2}\le t\le2r+1$. For $r<3$ only $(5,2)$ requires consideration. We give the exclusion and construction separately.
+
+\subsection{The eleven finite exclusions}
+Relax deletion connectivity. Normalize the least occupied $U$ in lexicographic order to $U(0,0)$, forbid earlier $U$'s and try all three mates. Along an edge direction other than the pairing direction, walk through each tile from $U$ to $D$ then into the next $U$. Starting at every missing predecessor enumerates the tracks once. A track of three forces its two exterior triangles vacant. A track is closed when both ends are blocked or the target size is reached.
+\begin{verbatim}
+search(patch, forbidden):
+    scan tracks, close ends of triples, reject lengths above 3
+    reject a closed pair, excess closed singles, or
+        more than r tracks of length two or three together
+    choose an extendible short track deterministically
+    if none: count if size t and r triples, record Euler holes
+             return
+    let F,G be the triangles just outside its ends
+    try each legal mate at F and recurse
+    forbid F, try each legal mate at G and recurse
+    if singleton quota permits and length is one:
+        forbid G as well and recurse
+    restore the state on return
+\end{verbatim}
+A mate cannot be the already occupied triangle across the end. The branches classify completions by occupancy of $F$, then of $G$ if $F$ is empty. Forced vacancies discovered later in a scan can only kill branches. Two tracks of length at least two cannot coalesce into one of length three. Connectivity prevents any further addition once all tracks are closed. There are at most $36$ occupied triangles here, connected by sides, so the coordinate window $[-64,63]^2$ covers every candidate and its two-step neighborhood. The counts modulo translation in \texttt{one\_hole.cpp} are
+\[
+\begin{array}{c|rrrrrr}
+(t,r)&(5,2)&(5,3)&(6,4)&(7,4)&(8,5)&(9,6)\\
+\#&339&0&0&90&108&21\\\hline
+(t,r)&(11,7)&(12,8)&(14,9)&(15,10)&(18,12)&\\
+\#&144&0&540&216&819&
+\end{array}
+\]
+Every counted candidate has $1+3t-2r-V=0$.
+
+\subsection{Two independent extensions}
+Put $j=2r+1-t$, the cycle rank of the tile adjacency graph. Then $\lambda=r+2-2j$, so $r\ge\max(3,2j-2)$. We first show how to increase $r$ by one at fixed $j$.
+
+Start with a one-hole seed having a leaf $P_{-1}=(0,0,0)$ with both horizontal sides free, all vertices satisfying $x+y\le2$. At step $i$ add the indicated pair, for $a\ge0$,
+\[
+\begin{aligned}
+P_{2a}&=(a,a+1,0),& Q_{2a}&=(a+1,a-1,1),\\
+P_{2a+1}&=(a+1,a+1,0),& Q_{2a+1}&=(a-1,a+2,2).
+\end{aligned}
+\]
+By substitution these attach across the two unused opposite sides of $P_{i-1}$, horizontal for even $i$ and parallel to $f$ otherwise. The two free vertices of $P_i$ have sums $i+2,i+3$ and those of $Q_i$ have sums $i,i+1$. Their differences $x-y$ lie respectively in $\{-2,-1\},\{2,3\}$ at even steps and $\{0,1\},\{-4,-3\}$ at odd steps. Hence free vertices never repeat. Require the first three steps' free vertices to miss the seed, after which the sum bound suffices. The pair creates one run and four new vertices, preserving the hole count. On deletion of $P_{i-1}$ both tiles touch a previous transverse neighbor at corners. Other deletions preserve connectivity directly.
+
+The idea of varying attachments to a one-hole core is suggested by the examples in \cite[Figure 9.4]{R}. Here we need a repeatable joint as well as a growing end. The finite checks of \texttt{check\_three} and \texttt{check\_ray} give the following one-hole seeds \texttt{R} with these conditions.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+j&0&1&2&3&4&5&6&7&8&9&10\\
+r&3&4&6&7&9&11&12&14&15&17&19
+\end{array}
+\]
+Below these starts the allowed pairs are precisely the direct witnesses \texttt{S}
+\[
+\begin{gathered}
+(6,3),(9,5),(10,6),(13,8),(16,10),\\
+(17,11),(20,13),(21,14),(24,16),(27,18).
+\end{gathered}
+\]
+
+For $j=10+3m+i$, $m\ge0$, $0\le i\le2$, use either $b=0$ or $b=1$. The finite data below separate seam tracks from all others.
+\[
+\begin{array}{lrrrrl}
+ &\text{holes}&\text{triples}&\text{singles}&t&\text{seam lengths}\\\hline
+\mathtt{HEAD3}[b]&1&13+b&b&20+2b&E_0:1\\
+\mathtt{MID3}&0&5&0&9&E_0:2,\ E_3:1\\
+\mathtt{END3}[i]&0&4+2i&0&7+3i&E_0:2
+\end{array}
+\]
+Leave the head fixed, place middle copies at $(3l,3l)$ for $0\le l<m$ and the end at $(3m,3m)$. The same seam tests verify all consecutive meetings including direct head to end. Before translation the head has $y\le2$, middle $0\le y\le3$, end $y\ge0$. Thus all nonconsecutive pieces miss. The $m+1$ seams combine lengths one and two, giving
+\[
+(t,r,\lambda)=(3j-3+2b,2j-2+b,b)
+\]
+with one hole. For $b=0$ this reaches the minimum $r$. For $b=1$ apply the lattice isometry $(x,y)\mapsto(y-1,-4-x-y)$. The extendible leaf and the initial clearance test are on the transformed head. This is checked in particular on the direct joins. All middle and end vertices originally have $x\ge-2$, hence transformed sums at most $-3$, so clearance holds independently of the number of pieces. The extension now supplies every larger $r$. Setting $\lambda=0$ gives the leafless assertion of Theorem~\ref{three}.
+
+\section{Verification and scope}\label{audit}
+Unpack \texttt{Quadridoku.zip}, enter its directory and run \texttt{python3 verify.py} with Python 3.10 or newer, assertions enabled and a C++17 compiler (\texttt{g++} by default). The script includes the coordinate lists and small chord recursion, runs the triangle search, and calls \texttt{boundary.py} to regenerate all three formulas and check \texttt{A.txt}, \texttt{B.txt}, \texttt{C.txt}. No SAT solver is required. The finite computations prove the specific tables and exclusions above. The passage from these to arbitrary sizes uses the charge localization and the two gluing arguments. Prescribing two or more holes while retaining both parameters is a separate question.
+\begin{thebibliography}{9}
+\bibitem{B} S. R. Blackburn, \emph{Tredoku patterns}, Electron. J. Combin. 33 (2026), no. 3, P3.58. \url{https://doi.org/10.37236/13659}.
+\bibitem{R} M. Ridout, \emph{Professor Preece's tredoku tilings}, preprint (2025), \href{https://arxiv.org/abs/2511.12680}{arXiv:2511.12680}.
+\end{thebibliography}
+\end{document}

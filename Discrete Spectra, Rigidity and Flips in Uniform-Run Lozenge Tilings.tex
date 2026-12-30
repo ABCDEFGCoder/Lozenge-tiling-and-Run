@@ -1,0 +1,557 @@
+\documentclass{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\author{Zixuan Ye \and GPT-6.3 Astra}
+\date{December 2026}
+\title{\textbf{Discrete Spectra, Rigidity and Flips in\\ Uniform-Run Lozenge Tilings}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify simply connected lozenge tilings in which every maximal track has length $k$ and there are at most $3k$ tracks. Above $2k$ the first possible ratio of track count to length is $12/5$. The ratios strictly between two and three form a convergent sequence together with its limit $5/2$. On the open sequence the region is forced and the tilings form products of boxed plane partitions with a simultaneous reflection. We determine congruence counts, incidence rigidity and flip diameters. For $k\ge4$ we also give a constructive threshold of order at most $k\log\log k$ beyond which parity suffices.
+\end{abstract}
+\tableofcontents{}
+\section{The spectrum}
+Take a finite edge-connected union of unit rhombi with angles $60^\circ,120^\circ$, tiled edge to edge with disjoint interiors and no holes. In this paper a run and a track mean the same thing. A track connects midpoints of opposite sides and continues across shared edges maximally in both directions. Count tracks without orientation. We impose the same length $k\ge2$ on \emph{all} tracks, including those through boundary tiles. Thus every tile is crossed twice and there are $kn/2$ tiles for $n$ tracks. This is the leafless case of the generalized puzzles of Preece and Ridout \cite{R}. Deletion of any tile preserves connectivity through vertices, since it has neighbors on both pairs of opposite sides and each neighbor in one pair touches each in the other.
+
+Blackburn \cite{B} determined the existence spectrum for length three with leaves allowed. Ridout \cite[Sections 6, 8, 10]{R} used the graph of runs and asked about general lengths and constructions. Here this graph is regular. Retaining the order of its three families of tracks makes it possible to determine the region itself in large parts of the spectrum.
+
+\begin{theorem}\label{spectrum}
+For $n\le3k$ the list below is exhaustive. The parameters $s,m,d$ range independently over positive integers in their respective rows.
+\[
+\begin{array}{l|ll}
+ & (k,n)&\text{geometry}\\\hline
+n<2k &(2sm,(4s-1)m)&s\text{ projected boxes}\\
+n=2k &(k,2k)&\text{a swept binary path}\\
+2k<n<5k/2 &((4s+1)m,(10s+2)m)&\text{three rectangles and }s\text{ boxes}\\
+n=5k/2 &(2d,5d)&\text{three squares and a swept path}\\
+5k/2<n<3k&\text{none}&\\
+n=3k &(2d,6d)&\text{a unique six-sector fan}
+\end{array}
+\]
+In particular the ratios in $(2,3)$ are precisely
+$\{5/2-1/(2(4s+1)):s\ge1\}\cup\{5/2\}$.
+\end{theorem}
+\begin{theorem}\label{count}
+Except at $n=2k,5k/2$, incidence isomorphism in this range implies congruence. Each exceptional pair has just one incidence type. For $2k<n<5k/2$ put $H=4sm$. The region is unique up to congruence and the number of tilings up to congruence is
+\[
+\tfrac12(P^s+Q^s),\quad
+P=\prod_{1\le i,j\le m}\frac{H+i+j-1}{i+j-1},\qquad
+Q=\prod_{1\le i<j\le m}\frac{H+i+j-1}{i+j-1}.
+\]
+The unit hexagon flip graphs on the fixed region and modulo congruence are connected and have diameters $sm^2H$ and $sm^2H/2$, respectively.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\definecolor{sea}{HTML}{B2D9D6}
+\definecolor{bay}{HTML}{75B3BA}
+\definecolor{fog}{HTML}{DEEDF2}
+\definecolor{ink}{HTML}{183E52}
+\definecolor{amber}{HTML}{F5C46C}
+\begin{minipage}[b]{0.31\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.452,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {2/0,2/-1,2/-2,2/-3}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\foreach \x/\y in {3/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {3/0,3/-1,3/-2,3/-3}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-1/-1,-2/0,-3/1,0/-1,-1/0,-2/1,1/-1,0/0,-1/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {-1/-1,-1/-2,0/-1,0/-2,1/-1,1/-2}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {1/1,1/0,0/2,0/1,-1/3,-1/2}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small Height $0$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.452,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {2/-1,2/-2,2/-3,3/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\foreach \x/\y in {3/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {3/-1,3/-2,3/-3,2/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-1/-1,-2/0,-3/1,0/-1,-1/0,-2/1,1/-1,0/0,-1/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {-1/-1,-1/-2,0/-1,0/-2,1/-1,1/-2}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {1/1,1/0,0/2,0/1,-1/3,-1/2}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small Height $1$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.452,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {2/-2,2/-3,3/0,3/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\foreach \x/\y in {3/-2}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {3/-2,3/-3,2/1,2/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=amber] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-1/-1,-2/0,-3/1,0/-1,-1/0,-2/1,1/-1,0/0,-1/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {-1/-1,-1/-2,0/-1,0/-2,1/-1,1/-2}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {1/1,1/0,0/2,0/1,-1/3,-1/2}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small Height $2$}
+\end{minipage}
+\caption{The three congruence classes for $(k,n)=(5,12)$. The nine tiles in the gold hexagon vary. The remaining 21 tiles are forced. Heights 3 and 4 are reflections of heights 1 and 0.}
+\label{fig:box}
+\end{figure}
+
+For instance at $k=5,n=12$ there are five tilings in fixed position and three up to congruence. At $k=10,n=24$ these counts become 825 and 415. The box products are classical. The geometric issue is to prove which boxes are forced, and which symmetries act on their product.
+
+\begin{theorem}\label{tail}
+For each $k\ge4$ there is an effective $N(k)=O(k\log\log k)$ such that $n\ge N(k)$ is feasible exactly when $kn$ is even.
+\end{theorem}
+The intervening range above $3k$ remains open in general. In particular, the minimum of $n/k$ over all feasible pairs satisfying $n>2k$ is $12/5$, attained just at $(5m,12m)$ by the first term of the sequence in Theorem~\ref{spectrum}. For comparison, the edge count alone in the tripartite graph gives only $kn/2\le n^2/3$, or $n\ge3k/2$. In particular it cannot detect the gap above $2k$. The additional information we use is the order of the missing intersections in three pairs of level sets. All proofs are independent of the accompanying sample computations.
+
+\begin{figure}[htbp]
+\centering
+\definecolor{sea}{HTML}{B2D9D6}
+\definecolor{bay}{HTML}{75B3BA}
+\definecolor{fog}{HTML}{DEEDF2}
+\definecolor{ink}{HTML}{183E52}
+\definecolor{amber}{HTML}{F5C46C}
+\begin{minipage}[b]{0.239\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.38,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {-1/0,1/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {-1/0,-1/-1,-2/2,1/-1,1/-2,0/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-2/0,-2/-1,-1/1,0/-1,0/-2,1/0}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small $n=7$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.239\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.38,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {-2/2,-2/1,-2/0,-2/-1,0/1,0/0,0/-1,0/-2}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-1/1,-1/0,-1/-1,-1/-2,1/0,1/-1,1/-2,1/-3}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small $n=8$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.239\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.38,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {1/-2,0/-1,2/-2,1/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {-1/2,-1/1,0/2,0/1,-2/2,-2/1,-2/0,-2/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {0/-2,0/-3,-1/-1,-1/-2,-3/2,-3/1,-3/0,-3/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small $n=10$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.239\linewidth}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(.5cm,.8660254cm)},scale=0.38,draw=ink,line width=.42pt,line join=round]
+\foreach \x/\y in {1/-1,2/-1,2/-2,3/-2,-1/0,-2/0,-2/1,-3/1}
+  {\path[shift={(\x,\y)},draw=ink,fill=bay] (0, 0)--(1, 0)--(0, 1)--(-1, 1)--cycle;}
+\foreach \x/\y in {0/1,0/2,1/1,1/2,-1/0,-1/-1,-2/0,-2/-1}
+  {\path[shift={(\x,\y)},draw=ink,fill=fog] (0, 0)--(0, -1)--(1, -1)--(1, 0)--cycle;}
+\foreach \x/\y in {-1/1,-2/2,-1/2,-2/3,0/-1,1/-2,0/-2,1/-3}
+  {\path[shift={(\x,\y)},draw=ink,fill=sea] (0, 0)--(1, -1)--(1, 0)--(0, 1)--cycle;}
+\end{tikzpicture}\par\smallskip
+{\small $n=12$}
+\end{minipage}
+\caption{Four examples with $k=4$. From left to right these are a chain of two boxes, a swept path, a swept path with three fixed grids, and the six-sector fan.}
+\label{fig:types}
+\end{figure}
+
+\section{Ordered tracks}
+The plane edge skeleton is 2-connected, since one can build it by adjoining four-cycles sharing at least one edge, preserving connectivity after vertex deletion. Thus the outer face has simple boundary and the hole-free region is a disk. Orient the three unit lattice directions $A,B,C$ with $A+B+C=0$. Along an edge in one of these directions increase the corresponding coordinate $X,Y,Z$ by one, with the reverse rule on reversed edges. This lift is well defined since every closed walk is a sum of face boundaries with signs, and face increments vanish. Extend affinely on each tile. Normalize the three coordinate minima to zero. In the basis $A,B$ the projection is
+\[
+ (u,v)=(X-Z,Y-Z)
+\]
+up to translation.
+
+An $A$-track crosses sides parallel to $A$ and lies at a half-integral $X$. It may be directed to step by $+Y$ or $-Z$. Use the cyclic rules $(+Z,-X),(+X,-Y)$ for $B,C$. The level set of a half-integer is exactly the union of its tracks. Normal monotonicity makes them simple proper arcs. Each pair of unlike tracks crosses at most once, since a varying coordinate crosses a given half-level at most once. Each crossing is a tile center. The intersection graph is simple, tripartite, $k$-regular and connected, since edge neighbors share a track. Write $a,b,c$ for the family sizes.
+
+Two tracks in a family having a common neighbor occupy distinct levels. In particular if $a>n-2k$ the $A$-levels are distinct by pigeonholing the two sets of $k$ neighbors. When distinct they are $i-1/2$ for $1\le i\le a$ by connectivity. The $A$-neighbors of any other track then form an interval of indices.
+
+\begin{lemma}[Corners]\label{corner}
+Suppose the levels within each of two families are distinct. For a missing crossing $A_iB_j$ declare the $A$ index low if $B_j$ lies above $X=i-1/2$, high otherwise. Define the end of the $B$ index symmetrically. Missing pairs of each type are closed toward the corresponding corner of the index rectangle. If the pair has a common neighbor, the ends agree.
+\end{lemma}
+\begin{proof}
+For low $i$, high $j$, the quadrant $X\le i-1/2,\ Y\ge j-1/2$ is empty on the surface. Its two bounding rays are absent by uniqueness of the two level sets, so any interior point would be disconnected from the tracks. This implies the same missing type for $i'\le i,j'\ge j$. Changing the two inequalities gives the other cases. On a common $C$-track, $X$ increases weakly and $Y$ decreases weakly. Crossing $A$ first gives two low indices, crossing $B$ first two high indices.
+\end{proof}
+
+Put $d=n-2k$ and, when all three families occur, let
+\[
+x=b+c-k,\quad y=c+a-k,\quad z=a+b-k .
+\]
+These are the numbers missed by each track of the respective families. We have
+\begin{equation}\label{ident}
+a=y+z-d,\quad b=x+z-d,\quad c=x+y-d,\quad x+y+z=k+2d.
+\end{equation}
+If $c>k$ and $n\le3k$, $C$ has distinct levels and every other track misses at least one extreme $C$-level. Hence $a+b\le2(a+b-k)$, contradicting $a+b<2k$. This argument also applies with an empty family. Thus no family exceeds $k$.
+
+\begin{lemma}[End agreement]\label{agree}
+For $0<d<k$ and $a,b,c>d$ all missing crossings have agreeing ends.
+\end{lemma}
+\begin{proof}
+At least $a+b-2z=c-d>0$ tracks in $A,B$ meet all of $C$, since every failure misses an extreme. Suppose a mixed-end miss occurs. By Lemma~\ref{corner}, reversal of all axes and if needed swapping $A,B$ with reversal, assume $A_1,B_b$ miss with ends low, high and some $A_t$ meets all $C$. Both $A_1,B_b$ have $C$-neighbors since they miss each other and $a,b\le k$. They cannot share any, so neither meets all $C$, and both must meet their opposite family since $c\le k$. Thus $t>1$.
+
+Some $A_s$ with $1<s\le t$ meets $B_b$. Indeed if $A_t$ misses $B_b$, they have a common $C$-neighbor, and a low-low miss would force that type at $(1,b)$. Hence it is high-high and every $A$-neighbor of $B_b$ precedes $t$.
+
+Now $A_s$ inherits every $C$-neighbor of $A_1$ by the interval property. If $B_j$ meets $A_1$ but misses $A_s$, it stays below the $s$ level and $A_s$ stays above the $j$ level since it meets $B_b$. This opposite-end miss propagates to $A_t,B_j$. But $B_j$ has a $C$-neighbor since it misses $A_s$, a contradiction. Thus $A_s$ inherits all $k$ neighbors and gains $B_b$.
+\end{proof}
+
+\section{The discrete sequence}
+Assume $0<d<k$. Family sizes are at least $d$ and equality forces the other two sizes to be $k$. First take all sizes strictly below $k$, so $d<x,y,z<k$ and every track meets both other families.
+
+\subsection{Two graphs of missing crossings}
+Let $p_{AB}$ count low misses of $A_1$ against $B$ and $q_{AB}$ high misses of $A_a$ against $B$, cyclically and with either order of families. Since every other track has an $A$-neighbor, $A_1$ has only low misses and $A_a$ only high misses. Thus
+$p_{AB}+p_{AC}=q_{AB}+q_{AC}=x$ and cyclically. Put an edge $AB$ in the low graph when $p_{AB}>0$, equivalently $p_{BA}>0$. Define the high graph similarly. Each is a path or a triangle since neither has an isolated vertex.
+
+Set $U_A=\max(p_{BA},p_{CA}),V_A=\max(q_{BA},q_{CA})$. The first $U_A$ rows have low misses and the last $V_A$ have high misses, so $U_A+V_A\ge a$. The first $a-V_A$ rows have identical missing sets by nesting and constant cardinality, as do the last $a-U_A$. Both lengths are positive since $a>\max(y,z)$.
+
+If both graphs are triangles, $p_{BA},p_{CA}\ge a-V_A$ and $q_{BA},q_{CA}\ge a-U_A$. The four terms sum to at least $2a$ by using the two maxima. Summing cyclically gives $x+y+z\ge n$, impossible. If only the high graph is a path with center $C$, then $V_A+V_B=q_{CA}+q_{CB}=z$. Hence $z=p_{CA}+p_{CB}\ge a+b-z=k$, also impossible. Reversal handles the other ordering. Paths with the same center $C$ would force all $AB$ pairs to meet. Yet the degree equations give $e_{AB}=k(a+b-c)/2=k(z-d/2)$ crossings, so the number missed is
+\begin{equation}\label{miss}
+ab-e_{AB}=xy-\tfrac d2(x+y-z)>0
+\end{equation}
+since $x,y>d$. Name the low center $A$ and high center $B$.
+
+\subsection{Eliminating overlap}
+Abbreviate the low count $p_{AB}$ by $p$ and the high count $q_{BA}$ by $q$. Both are positive. The nonzero entries are
+\[
+\begin{array}{c|ll}
+ &\text{low}&\text{high}\\\hline
+ A&B:p,\ C:x-p&B:x\\
+ B&A:y&A:q,\ C:y-q\\
+ C&A:z&B:z
+\end{array}
+\]
+Since $U_C+V_C\ge c$, $p+q\le d$. The first $a-q$ rows of $A$ miss the first $x-p$ of $C$ and the last $b-p$ rows of $B$ miss the last $y-q$ of $C$. Both row counts are at most $z$ by the capacity of $C_1,C_c$. For each $C_l$ its misses comprise the first $w_l$ of $A$ and last $z-w_l$ of $B$. Choose positive $i\le a-q,j\le b-p$ with $i+j=z+1$, possible since $a+b-p-q=k+z-p-q>z$. Exactly one of $w_l\ge i,\ z-w_l\ge j$ holds. Counting misses of $A_i,B_{b+1-j}$ over $C$ gives $(x-p)+(y-q)=c$, so $p+q=d$. The two missing rectangles against $C$ are now disjoint in $C$ indices and each affected $C$ misses exactly $z$ tracks in just one family.
+
+Cyclic use of \eqref{miss} gives $2zp=d(x+z-y)$. Hence
+\[
+b-2p=(x+z-d)(1-d/z)+d(y-d)/z>0
+\]
+and $a>2q$ by symmetry. If $a-q<z$, then $A_z$ misses the last $b-p$ of $B$ since their common high missing set includes $A_z$. It also misses $x-p$ of $C$, exceeding $x$ misses altogether. Therefore $a-q=z$. Reversing the ends and exchanging $A,B$ similarly gives $b-p=z$. Thus $q=y-d,p=x-d,c=2d$ and $(p-q)(z-d)=0$, whence $p=q=d/2$.
+
+Set $m=z-d>0$. Now
+\[
+a=b=z+p,\quad c=4p,\quad z=2p+m,\quad k=4p+m,\quad n=10p+2m .
+\]
+The first $z$ of $A$ meet the last $z$ of $B$ and last $2p$ of $C$. The last $z$ of $B$ additionally meet the first $2p$ of $C$. All remaining $A,B$ meet all $C$. Between these remaining sets the $p$-square crossing matrix has $m$ consecutive ones in each row and column.
+
+\begin{lemma}\label{blocks}
+A square matrix with this interval property and misses closed toward low-low and high-high corners splits into full $m$-squares along the antidiagonal. In particular $m$ divides its size.
+\end{lemma}
+\begin{proof}
+The intervals move weakly left down the rows. The first column has its ones in the last $m$ rows. Each of those rows must fill the first $m$ columns, exhausting them. Delete and repeat.
+\end{proof}
+Writing $p=sm$ gives the claimed sequence.
+
+\section{The limit point and the gap above it}
+\subsection{One family of size \texorpdfstring{$k$}{k}}
+Suppose $c=k$, $d<a,b<k$. All $A,B$ meet $C$. At least $k-d$ of them meet every $C$, so have no other neighbors. Call these through tracks, taking one to be $A_t$ at a constant integer $Y=y_0$. By Lemma~\ref{agree} an $A_i$ with $i<t$ can miss $C$ only at the low end, since every $C$ reaches $A_t$. For $i>t$ only high misses occur. Similarly $B_j$ for $j\le y_0$ can miss only low, and the others only high since all $C$ reach $y_0$. The low and high groups of nonthrough tracks are precisely the respective misses of $C_1,C_k$, each of size $d$. A low $A_i$ cannot meet $B_j$ with $j\le y_0$ since $A_t,B_j$ miss low-low and Lemma~\ref{corner} applies. The high case reverses this. Hence all $AB$ edges go between groups.
+
+For a nonthrough track $v$ let $r_v$ count its misses against $C$, also its degree among $AB$ edges. On a low-high edge $uv$ the crossing height is at least $r_u$ and at most $k-r_v$. Since $e_{AB}=kd/2$,
+\[
+\frac{(kd)^2}{2d}\le\sum_v r_v^2=\sum_{uv\in E_{AB}}(r_u+r_v)\le k^2d/2 .
+\]
+Equality forces $r_v=k/2$. If both families occurred in the low group the high one would need at least $k$ members. Thus each group is homogeneous, in opposite families. Each forms an interval by corner closure, and the $d$-square crossing matrix has $k/2$ consecutive ones per line. Lemma~\ref{blocks} gives $d=k/2$.
+
+Normalize the low group to be $B$ and the high group $A$. Write $\alpha=a-d,\beta=b-d$, with $\alpha+\beta=d$. The first $\alpha$ of $A$ and last $\beta$ of $B$ are through tracks. All $AB$ crossings have $Z=d$. Reading the monotone tracks gives the three fixed unit grids
+\begin{equation}\label{pent}
+\begin{array}{c|ll}
+AB&Z=d&\alpha\le X\le\alpha+d,\quad 0\le Y\le d\\
+AC&Y=d&\alpha\le X\le\alpha+d,\quad 0\le Z\le d\\
+BC&X=\alpha&0\le Y\le d,\quad d\le Z\le2d .
+\end{array}
+\end{equation}
+Indeed the high $A$ meet the lower half of $C$ after the $AB$ grid, and the low $B$ meet its upper half after that grid. On each $C$ the through part precedes the fixed part and runs from $(0,d+\beta)$ to $(\alpha,d)$ in steps $+X,-Y$. The steps are identical at every $C$ level since each through track is straight along $Z$.
+
+Conversely sweep any such word through $0\le Z\le2d$. The parameter $X-Y$ increases by one at each step and stays fixed during the sweep. Thus the projection is a disk meeting the three grids just at the seam $X=\alpha,Y=d$. Indeed, relative to the projection of $(\alpha,d,d)$ the grids occupy
+\[
+[0,d]\times[-d,0],\quad
+\{0\le v\le d,\ 0\le u-v\le d\},\quad
+\{-d\le u\le0,\ 0\le u-v\le d\},
+\]
+and the sweep lies on $u-v\le0$. Every track has length $2d$. This construction includes constant words.
+
+\subsection{Two families of size \texorpdfstring{$k$}{k}}
+Suppose $a=c=k,b=d<k$ with $d>0$. Levels in $A,C$ are distinct, and each member meets the opposite family. We give details of the possible obstruction to distinctness in $B$, also useful at the upper endpoint.
+
+Two $B$-tracks at one level would divide the $2k$ other tracks between them, since a common neighbor is impossible. Their projections in the $(X,Z)$ square at that level are disjoint monotone paths, in steps $-X,+Z$. Complementary neighbor intervals in each direction are prefixes and suffixes. Pure horizontal and vertical crossings of the square must intersect. If a mixed path uses the first $u$ of $A$ and last $k-u$ of $C$, it starts at $(u,u)$ where the other ends. Thus only the pairing of both prefixes against both suffixes remains. Put $v=k-u$, with prefix lengths $u,v$.
+
+A prefix $A$ and suffix $C$ cannot intersect. At the common $Y$ level the former has $Z\le v$, the latter $X\ge u$. A crossing would have to be at lower $Y$ on the former but higher $Y$ on the latter. Likewise suffix $A$ misses prefix $C$. This costs $u^2+v^2\ge k^2/2$ misses instead of the required $kd/2$. Thus $B$ also has distinct levels.
+
+Let $T_A$ be the $A$ meeting all $C$ and define $T_C$ symmetrically. If $T_A$ is empty, $C_1,C_k$ together miss at least $k$ of $A$ counting multiplicity, hence have at least $k$ incidences with $B$. Some $B$ meets both extremes and so is pure, meeting all $C$. Then $T_C$ is empty and another $B$ meets all $A$. Conversely any pure $B$ forces such emptiness. We exclude this pair. Reverse all axes if necessary so the track meeting all $A$ lies at $Y=t$ below the track meeting all $C$. Each $C$ stays above $t$ since it avoids the unique track at $t$. Each $A$ crosses $t$ at the same integer $Z_0$. All $AC$ crossings occur at $Z\le Z_0$, so $C_k$ having an $A$ neighbor implies $Z_0=k$. Every $A$ then meets $C_k$ since it must meet some $C$, contradicting emptiness of $T_C$.
+
+Now $T_A,T_C$ are nonempty intervals (intersect the neighborhoods of the two extremes). Their members lie at one common integer $Y=t$ by mutual crossings. A $B$ below $t$ can meet only $C$ levels above $T_C$. Indeed on an $A$ neighbor it comes before all $T_C$ crossings, hence at $Z\ge\max T_C$ in index notation, and it cannot cross $T_C$ itself. Similarly it meets only $A$ levels above $T_A$ by reading a $C$ neighbor. A $B$ above $t$ meets only levels below both intervals. Having both kinds would need $2k$ neighbors outside the intervals. Normalize $t=0$.
+
+All $A,C$ have $B$-neighbor prefixes of lengths $r_i,s_j$ respectively, and $T_A,T_C$ are suffixes since higher levels have no $B$ neighbors. Hence $A_i$ meets $C_k$ and misses precisely the first $r_i$ of $C$, and conversely. This gives a Ferrers diagram with conjugate row and column lengths $r_i,s_j$. Track $B_l$ meets $s_l$ of $A$ and $r_l$ of $C$, so $r_l+s_l=k$ for $l\le d$. Both are at most $d<k$, hence $r_d,s_d>0$, forcing $r_1=s_1=d$ by conjugacy. Weak decrease and constant sum now give a $d$-square and $k=2d$.
+
+Reading along $A$ first through the last $d$ of $C$ at $Y=0$, then through $B$ or the rest of $C$, and similarly along $C$, gives
+\[
+\begin{array}{ll}
+AC:\ Y=0,&0\le X,Z\le2d,\ \max(X,Z)\ge d,\\
+AB:\ Z=d,&0\le X,Y\le d,\\
+BC:\ X=d,&0\le Y,Z\le d .
+\end{array}
+\]
+This is the constant word of \eqref{pent} after simultaneous reversal. The two constant words are congruent. For the other words $C$ is uniquely largest. A lattice congruence permutes axes with possible simultaneous reversal. Preserving the normalized low and high groups allows only the identity or $(X,Y,Z)\mapsto(b-Y,a-X,2d-Z)$, which complements letters without changing their order. Thus there are $2^{d-1}$ congruence classes. The track graph replaces each vertex of a pentagon by $d$ independent vertices and each edge by all cross edges. In particular there is no triangle and hence no flip.
+
+\section{Projected boxes on both sides of twice the length}
+\subsection{The short range}
+Let $h=2k-n\ge0$. If only two families occur, bipartite regularity forces both sizes $k$. Otherwise any nonadjacent pair has a common neighbor since $n-2<2k$. Levels are distinct and all misses have agreeing ends. If $x,y,z>0$, then $a=h+y+z>\max(y,z)$ and cyclically, so all tracks meet both other families. With the earlier end counts,
+\[
+a\le\max(p_{BA},p_{CA})+\max(q_{BA},q_{CA}).
+\]
+Summing gives $n<2(x+y+z)=n-3h$, since a low graph without isolates has a vertex incident to two edges, making at least one maximum strictly less than the sum. Thus say $z=0$, so $a+b=k$, $c=k-h$ and every $C$ meets every $A,B$. This also describes two families by taking one of $A,B$ empty.
+
+For $h=0$ sweep a binary path from $(0,b)$ to $(a,0)$ in steps $+X,-Y$ through $0\le Z\le k$. This is necessary because all $A,B$ tracks run straight along $Z$, giving the same path on each $C$. It suffices by strict increase of $X-Y$. The graph is $K_{k,k}$. Exchanging $A,B$ reverses and complements the word, reversing all axes reverses the word, and these suffice since $C$ is uniquely largest except for constant words, which are congruent. Counting fixed words under these four operations gives
+\[
+\frac{2^k+2^{\ceil{k/2}}+\mathbf1_{2\mid k}\,2^{k/2}}4 .
+\]
+
+For $h>0$ each $A$ meets $h$ of $B$ and conversely. Thus $a=b=k/2$. By Lemma~\ref{blocks}, $k=2sh$. The blocks correspond to the boxes
+\[
+[ih,(i+1)h]\times[(s-1-i)h,(s-i)h]\times[0,k-h],
+\qquad 0\le i<s .
+\]
+Indeed a track meeting exactly a specified nonempty interval of levels of another family stays in the corresponding closed integer interval, since leaving it would cross another level. This confines all tiles of a block to its box. We prove fullness and the converse below.
+
+\subsection{Recovering the region above twice the length}
+Return to $p=sm,\ z=2p+m$ of the discrete sequence. Put $L=z+p$. Call the first $z$ of $A$ and last $z$ of $B$ the fixed groups. They lie respectively in $Z\ge2p$ and $Z\le2p$, so all their mutual intersections occur at $Z=2p$. On both groups the $C$ crossings therefore come first in the positive track directions. The fixed grids are therefore given by
+\[
+\begin{array}{c|cl}
+AB&Z=2p&0\le X\le z,\ p\le Y\le L\\
+AC&Y=p&0\le X\le z,\ 2p\le Z\le4p\\
+BC&X=z&p\le Y\le L,\ 0\le Z\le2p.
+\end{array}
+\]
+In projection the second and third attach to the first along its bottom and right edges and meet each other just at their common corner. They form a disk in $u-v\le z-p$.
+To see that the order within the fixed groups is forced, note that a positive $A$ track can only decrease $Z$. At the first crossing with the fixed $B$ group it has reached $Z=2p$, the bottom of its allowed range. All of its $-Z$ steps must already have occurred. The same argument with increasing $Z$ applies to $B$.
+The remaining blocks of Lemma~\ref{blocks} confine the other tiles to
+\[
+[z+im,z+(i+1)m]\times[p-(i+1)m,p-im]\times[0,4p],
+\qquad 0\le i<s .
+\]
+The projection intervals of $X-Y$ start at $z-p+2im$ and have length $2m$. Consecutive hexagons meet along one whole vertical-axis edge of length $4p$, and the first attaches at $X=z,Y=p$ along two consecutive lengths $2p$ of the fixed grids. No further contacts occur.
+
+\subsection{Fullness and independence}
+In either case let $m$ be the square base side ($m=h$ in the short case) and $H=k-m$ the box height. The hexagonal image of an $m\times m\times H$ box has area $m^2+2mH$ in tiles by projecting its three lower faces. Exactly this many tiles are confined to it, by the $m^2$ mutual crossings and the two groups of $mH$ crossings with $C$. Disjoint interiors and closedness force full coverage. In the short case consecutive images again meet only along full $H$-edges since $X-Y$ ranges over consecutive intervals of length $2m$.
+
+Conversely tile each hexagon arbitrarily. Its lifted boundary is fixed up to translation by the side directions. By normal monotonicity each track joins the two opposite sides of its type, matching equal half-levels. Comparing the lifted endpoints shows that it crosses every level of each other family. Thus $A,B$ lengths are $H+m=k$. The $C$ tracks join through the whole chain by matching unit edges, receiving $2sm$ tiles there and, in the longer case, $z$ more on the fixed part. These sums equal $k$, as does $z+2p$ on the fixed groups. This proves sufficiency and independence.
+
+\section{The endpoint of three times the length}
+Here $a=b=c=k$ by the size bound. Each pair of families contributes $k^2/2$ crossings by regularity, so $k$ is even. Call a track pure if it meets all of a family, mixed otherwise.
+
+\subsection{Selecting six extremal tracks}
+Cut the disk on the tracks of a single family, say $A$. The dual tree has one edge per cut since each disjoint proper arc splits a component. Each part has a well-defined rounded $X$ in its interior. Orient the tree by increasing rounded values. The other tracks follow directed paths after possible reversal. Every tree edge carries $k$ paths.
+
+If a level repeats, there are two edges entering or two leaving some common vertex, since otherwise the tree is a directed path. This pair is on one level, so has disjoint neighbor sets partitioning the other $2k$ tracks. In either of the two outward branches every path using a further edge must use the initial edge of that branch. Indeed it uses one of the selected pair, and to reach the other it must pass through the initial edge as well. Equal loads make the path sets identical. Thus each branch is a single consistently oriented chain ending at a leaf. Its terminal edge has the same neighbors as its initial edge. The two selected terminal tracks have equal coordinate signs toward the middle.
+
+If levels are distinct, the tree is a directed path. Provided no track meets all of $A$, each other track uses at most one of the two terminal edges and the total load forces exactly one. The two signs toward the middle are opposite.
+
+\subsection{Eliminating pure tracks}
+If at least two families have repetitions, every track crosses some but not all of another repeated family by the partition above. With just one repeated family $A$, all $B,C$ are likewise mixed. With no repetitions there is a family, say $A$, which no track meets in full. Otherwise draw arrows for the pure relations between families. Each family receives an arrow and can send to at most one family, since any pure member must meet the incoming pure track. This would force a directed three-cycle, impossible since a pure $A$ meeting all $B$ cannot meet a pure $B$ meeting only $C$. Selecting the extremes of $A$ now shows that $B,C$ are mixed.
+
+In the last two cases $B,C$ have distinct levels. If there is a pure $A$, there must be both types of pure $A$, since an untargeted $B$ or $C$ would force every $A$ mixed by its terminal pair. A pure $A$ is alone at its level. Otherwise the complementary track would be pure of the other type and the two would cross in the $(Y,Z)$ square. Reverse if needed so the pure track meeting $B$ has $X=t$ below the one meeting $C$. All $C$ then stay above $t$. All $B$ cross $t$ at the same integer $Z_0$, and with increasing $X$ have nonincreasing $Z$. Thus $C_k$ having a $B$ neighbor forces $Z_0=k$, and every mixed $B$ meets $C_k$, making it pure, a contradiction.
+
+Exactly one repeated family is also impossible. Take the initial same-level pair of $A$ in its $(Y,Z)$ square. As in the two-large-family argument, complementary intervals require both prefixes versus both suffixes, of prefix sizes $u,v$ with $u+v=k$. Prefix $B$ cannot meet suffix $C$ by the opposite inequalities at their common $X$ section. Moreover they cannot share an $A$ neighbor. The former stays below the latter's $Z$ level and the latter above the former's $Y$ level, so an $A$ path increasing $Y$ and decreasing $Z$ cannot visit both. The reversed pair has the same obstruction. Every mixed $A$ therefore meets only prefixes or only suffixes, disconnecting the intersection graph.
+
+\subsection{Three repetitions and the winding obstruction}
+We can now select a terminal pair in every family. Each selected track meets one selected track of each other family. The selected graph is a six-cycle or two triangles. We first rule out repetitions in all three families. Replace selected tracks by their initial same-level pairs, preserving their neighbor sets and therefore the induced graph. Write their three levels as $X=t,Y=u,Z=v$.
+
+Label the two $AB$ crossings by increasing heights $z_1<z_2$. The corresponding $AC$ crossings along these $A$ paths have $Y$ coordinates $y_1<y_2$. Indeed two disjoint monotone paths in the $(Y,Z)$ square crossing both $Y=u$ and $Z=v$ must preserve this order. If both pass above $v$ at $u$, the higher cannot reach $v$ earlier without meeting the lower, and below $v$ one reads backward. If on opposite sides the order follows at once. Equality would be a common point. The identical argument on $B$ gives $BC$ abscissas $x_1<x_2$, and on $C$ forces the matching $x_i,y_i$. Thus there are two triangles.
+
+Both enclose the projection $O$ of $(t,u,v)$. For each triangle monotonicity makes $z_i-v,y_i-u,x_i-t$ have the same sign, all nonzero by integrality of the variable coordinate at crossings. The three crossings project to rays $120^\circ$ apart about $O$. Between consecutive crossings on $A$, the differences $Y-u,Z-v$ retain their common weak sign, so the projected path stays in the corresponding closed sector. It avoids $O$ since all three coordinates cannot be half-integral on a tile. The other two sectors follow cyclically. Each sector has angular width less than a half turn, so the three angular changes are each $120^\circ$ with a consistent sign, giving winding number of absolute value one. The two disjoint Jordan curves would then be nested, impossible since a track of the inner triangle must reach the disk boundary without meeting the outer one.
+
+\subsection{The boundary word}
+The outer side of each terminal track contains no complete other track. Parallel tracks are on the inside, and a nonparallel track missing it meets its selected partner on the inside. Thus on the boundary of $6k$ endpoints, the short arc of a terminal track goes from position $s$ to $s+k+1$ counterclockwise with $k$ other endpoints inside. A track crosses this selected track exactly when it has one endpoint inside, by separation and single crossing. Every unselected track has exactly two selected neighbors in different families. No unselected track has both endpoints inside one selected short arc, by the absence of a whole track on that side. Thus the total number of selected open short arcs covering its two endpoints, counted with multiplicity, is two.
+
+Label boundary edges counterclockwise by directions modulo six. Mates have opposite labels. For alternating ends $s,t,s',t'$ the label at $t$ exceeds that at $s$ by 1 or 2 modulo six. Indeed orient tracks from $s,t$ with entry edge vectors $U,V$. The second crosses the first from right to left. Tangents are $\epsilon V,-\epsilon U$ with $\epsilon=\operatorname{sgn}\det(U,V)$ by entry into the disk, so $\det(U,V)>0$. For a selected pair the two short-arc start labels agree in a repeated family and differ by 3 in a distinct-level family, since at each start the boundary crosses from the middle toward the terminal side of the cut tree.
+
+\begin{lemma}
+The selected graph cannot consist of two triangles.
+\end{lemma}
+\begin{proof}
+The three starts in one triangle are pairwise at circular distance at most $k$, hence lie on a single arc of length $k$ (unwrap about one of them). Write them as $0,a,b$ with $0<a<b\le k$. Their labels are consecutive by the crossing rule. If $b<k$, position $b+1$ lies inside all three arcs and its track would cross all three directions, impossible. Hence $b=k$. Equal-length short arcs from different triangles are disjoint since overlapping would force a crossing. Thus there are two blocks separated by two gaps, possibly empty.
+
+Normalize the first block to have positions and labels
+\[
+(0,a,k,k+1,k+a+1,2k+1),\qquad (0,1,2,3,4,5).
+\]
+Call the open intervals between these positions $I,II,\varnothing,III,IV$ in order. Use primes in the other block, adding $h$ to the labels. The overlap of the two sets of three start labels counts repeated families. Exactly one and all three were excluded, so $h=3$ or, after exchanging blocks, $h=1$.
+
+Applying the crossing rule to the arcs covering each interval gives
+\[
+\begin{array}{c|cccc}
+&I&II&III&IV\\\hline
+\text{first}&1,2&2&3&3,4\\
+\text{second}&h+1,h+2&h+2&h+3&h+3,h+4
+\end{array}
+\]
+Endpoints in $II,III$ are already covered twice, hence pair into gaps. Endpoints in $I,IV$ must pair with singly covered endpoints. Across blocks the only opposite-label possibilities are $I,I'$ and $IV,IV'$ for $h=3$, or $I,IV'$ for $h=1$. Each would cross two selected tracks of the same family. Thus $I,IV$ pair within their block and likewise for the primed intervals. Comparing sizes gives $a=k/2$ in both blocks. Put $m=k/2$.
+
+Each block now gives three parallel classes of $m$ tracks each. The middle class consists of the selected track at $a$ and the $I,IV$ pairs. The other classes consist of the selected track at $k$ with the $II$ tracks, and the one at zero with the $III$ tracks. By alternation the middle meets both other classes in full, exhausting its degrees. Each of the other classes has as many crossings outside the block as missing pairs between those two classes. In particular both tracks of any missing pair must have external crossings.
+
+A crossing across blocks requires both gap endpoints in the same gap. In the gap from the first to the second block, the endpoint from the second must come first. For the within-block labels $p\in\{2,3\},q\in\{h+2,h+3\}$ this requires $q+3-p\in\{1,2\}$ modulo six. Reverse the roles in the other gap.
+
+For $h=3$ the first gap permits only $II$ with $III'$, the other only $II'$ with $III$. A first-block missing pair would then have its $II$ endpoint going to the first gap and its $III$ endpoint to the second, forcing those two tracks to cross by alternation. For $h=1$ the first gap permits nothing. The other forbids $II'$ with $III$. Equal external totals for the two classes in each block force $III'$ with $II$ also to have zero crossings (the two-by-two count matrix has equal row sums and equal column sums). Any crossings left require both $II$ with $II'$ and $III$ with $III'$. Choose one of each. In the second gap each first-block endpoint precedes its corresponding second-block endpoint. The earlier first-block endpoint therefore precedes both second-block endpoints and creates a forbidden off-diagonal crossing. Both cases disconnect the graph.
+\end{proof}
+
+\subsection{The six sectors}
+In a six-cycle a short path along the boundary between starts of intersecting tracks contains no third start, which would make a triangle. Thus the starts follow the cycle order with six gaps at most $k$ summing to $6k$. All gaps equal $k$. The six label increments, each one or two, sum to a multiple of six. All twos would mean three repeated families, so all are ones. Number arcs by these start labels.
+
+Every unselected endpoint lies inside just one arc $j$, with label $j+1$ or $j+2$. Its mate can lie only in $j\pm2$ or $j+3$, the last being impossible since it gives two selected neighbors in the same direction. Group $i$ consists of the selected track $i$ and all pairs from $i-1$ to $i+1$ (indices modulo six). Within a group tracks are parallel by the label rule. Consecutive groups meet completely by alternation, and selected track $i$ meets just its two neighbor groups. Their sizes satisfy $w_{i-1}+w_{i+1}=k$. Periods four and six force $w_i=k/2$, exhausting all degrees.
+
+Inside arc $i$ the unselected ends of group $i-1$ precede those of group $i+1$ since the reverse order would create crossings. Within each group the matching is forced in reverse order by disjointness. Thus the labeled boundary and pairing are determined. Each track has mutually disjoint neighbors whose crossing order is fixed by their boundary order, by separation. From one boundary edge recover the successive tiles on its track using the other direction at each crossing and the side of advance. Propagation recovers every tile by connectivity. Finally six rays at $60^\circ$ spacings of length $k/2$ span six consecutive rhombi about the origin. Subdivide each into unit tiles. Each track visits two sectors for $k/2$ steps each, realizing the unique class. This completes Theorem~\ref{spectrum}.
+
+For $k=2$ there are no additional cases. The tile adjacency graph is a cycle since each tile has two shared sides. With $n$ tiles, Euler gives $2n+1$ vertices, of which $2n$ are on the boundary. The tiles about the unique interior vertex already form an adjacency cycle, hence exhaust the tiling. Their angles give $3\le n\le6$.
+
+\section{Counting, rigidity and flip distance}
+\subsection{The box model and its symmetries}
+The order ideal model of boxed plane partitions and its symmetries are classical \cite{S,CK}. We spell out the action here because counting each box modulo its own symmetries would give an incorrect answer.
+
+In a translated box $[0,m]^2\times[0,H]$, the heights $\pi_{ij}$ of the $AB$ tiles form a weakly decreasing array in both indices by track monotonicity. They determine the vertical tiles uniquely by filling the gaps between successive heights and at the ends of tracks. Conversely fill the unit cubes with upper corners $(i,j,l)$ for $1\le l\le\pi_{ij}$. This is a down-set in the coordinatewise order. Project the interface separating filled from empty cubes, including filled faces on the upper box walls and empty faces on the lower walls. Any generic line directed by $(1,1,1)$ through the box sees an initial segment of filled cubes, and hits the interface once, possibly on entry or exit. Closure gives a tiling of the whole hexagon with disjoint interiors.
+
+For the longer box chain any congruence permutes the axes, possibly reversing all three, since their planar vectors are $120^\circ$ apart. The low and high graphs have unique centers $A,B$. Thus only identity or simultaneous reversal with exchange of $A,B$ is possible in normalized coordinates. The latter acts by
+\[
+(X,Y,Z)\longmapsto(L-Y,L-X,4p-Z).
+\]
+It preserves the fixed part and each box separately, inducing on all arrays at once the involution
+$(\theta\pi)_{ij}=H-\pi_{m+1-j,m+1-i}$.
+There is no extra translation symmetry of a bounded nonempty region.
+
+\subsection{The two products}
+Here is a direct derivation of the MacMahon and transpose-complementary products used in Theorem~\ref{count}. For even $H$ a fixed array under $\theta$ is constant $H/2$ on the antidiagonal. Subtracting $H/2$ above it leaves a staircase of row lengths $m-1,\ldots,1$ with entries between 0 and $H/2$. Conversely reflect and complement to recover the array, with monotonicity across the antidiagonal automatic.
+
+For weakly decreasing positive row lengths $\lambda_i$ ($1\le i\le r$), the number of weakly decreasing arrays on the left-justified diagram with entries from zero to $b$ is
+\[
+D_\lambda(b)=\det_{i,j=1}^r\binom{b+\lambda_i}{\lambda_i-i+j},
+\]
+where out-of-range entries are zero. Use east and north paths from $(i-\lambda_i,-i)$ to $(j,b-j)$. Expanding the determinant, intersecting families cancel by exchanging tails at the earliest shared vertex ordered by coordinate sum then abscissa, choosing the first two starting indices there. On the common diagonal of sum $-\lambda_{i'}$ for $i<i'$, the earlier path has abscissa at most $i-\lambda_{i'}$, strictly left of the later start. Thus disjoint paths preserve order and use the identity permutation. Read row $i$ from right to left, subtracting $i$ to get heights of its east steps. At common abscissa $i-j+1$ the minimum ordinate on path $i$ is $\pi_{ij}-i$, and the maximum on path $i+1$ is $\pi_{i+1,j}-(i+1)$. These abscissas run through their full overlap. The later path starts below, so separation is exactly column monotonicity. Intermediate path domains cover the overlap of any two nonadjacent ones, proving the bijection.
+
+For $\lambda_i=m-\epsilon i$, with $(\epsilon,r)=(0,m)$ or $(1,m-1)$, extract
+$(b+\lambda_i)!/((\lambda_i-i+r)!(b+i-1)!)$ from row $i$. The remaining column polynomials evaluated at $X=i$ are
+\[
+F_j(X)=\prod_{t=j+1}^r(m-(1+\epsilon)X+t)
+\prod_{t=1}^{j-1}(b+X-t).
+\]
+Zero binomials give zero factors. Translating the evaluation points to $i-b$ preserves the determinant since the evaluation matrix factors through a Vandermonde matrix of degrees $0,\ldots,r-1$. The translated matrix is lower triangular. Dividing the resulting product by the one for $D_\lambda(0)=1$ gives
+\[
+D_\lambda(b)=
+\prod_{i=1}^r\frac{(b+\lambda_i)!(i-1)!}{\lambda_i!(b+i-1)!}
+\prod_{1\le i<t\le r}
+\frac{m-(1+\epsilon)i+t+(1+\epsilon)b}{m-(1+\epsilon)i+t}.
+\]
+For the square with $b=H$, the factor $(H+j)/j$ occurs $j$ times up through $m$, then $2m-j$ times for $m<j<2m$, giving $P$. For the staircase with $b=H/2$, the first product telescopes to $\prod_{i=1}^{m-1}(b+i)/i$, the adjacent-index terms of $Q$. In the second use $(a,c)=(t-i,m-i+1)$ to obtain all pairs $1\le a<c-1\le m-1$ with denominator $a+c-1$. The empty staircase contributes one. This proves the products. Averaging the two fixed counts $P^s,Q^s$ proves the congruence formula.
+
+For clarity the short chain also admits exact orbit counts. Use the same $P$ with $H=k-m$, and denote by $S,U,Q$ the numbers of single-box ideals fixed respectively by transposition, central reversal with complementation, and their composition. For odd $H$, $Q=0$. If $s\ge2$, $C$ is uniquely largest. Exchange of $A,B$ reverses box order and transposes each ideal. Simultaneous axis reversal reverses box order and centrally reverses and complements each ideal. Both are realized. With $r=\floor{s/2}$ and $\epsilon=s-2r$ the orbit count is
+\[
+(P^s+P^r(S^\epsilon+U^\epsilon)+Q^s)/4
+\]
+where zero powers equal one. Each exchanged pair of boxes has one free choice. For $s=1$ the box is cubic and all twelve symmetries act. An explicit finite formula for any required fixed count on $D=[m]^2\times[H]$, where $[a]=\{1,\ldots,a\}$, is
+\[
+F(\sigma,e)=\sum_{f:D\to\{0,1\}}
+\prod_{v\lessdot w}[f(v)\ge f(w)]
+\prod_{v\in D}[f(\sigma J^e v)=f(v)\mathbin{\oplus} e].
+\]
+Here $J$ reverses every coordinate, $\sigma$ permutes equal axes, $\lessdot$ denotes a cover, brackets are indicators and $\oplus$ is addition modulo two. These tests impose respectively the ideal and symmetry conditions. Thus $S=F((12),0)$, $U=F(1,1)$, $Q=F((12),1)$, with $1$ denoting the identity permutation. For the cube average $F$ over all six permutations and both $e=0,1$. Each orbit average used here follows by summing stabilizer sizes over the orbit.
+
+\subsection{Incidence determines direction}
+An incidence isomorphism preserves vertices, edges, faces and their incidences. It carries opposite sides to opposite sides, hence preserves tracks. A choice of orientation on one face propagates across edges, so after a reflection if necessary assume the boundary orientation is preserved. Give each track a chosen start. Its starting boundary label determines all parallel edges along it with consistent orientation, and the opposite endpoint label differs by three. For tracks crossing pairwise in a triple, one known label fixes the other two. Indeed choose their starts between the first track's endpoints. Their order then forces the three labels to be $r,r+1,r+2$ by the alternating-end rule. A change of start adds three.
+
+Fix the label of one $C$ track by a rotation. In either box chain all free $A,B$ tracks are determined by triples with that track, then all $C$ by any one block. In the longer chain, the tracks outside all triangles are just the fixed groups. Each meets a known $C$ track and the two groups meet each other completely. For one track from each group choose its start so its label is one or two above a common reference $C$ direction. This is determined by endpoint alternation against a known $C$ neighbor, since all such neighbors have parallel labels. Their mutual alternation now decides which gets the increment one. Thus every label is recovered. The oriented tile sides determine the embedding up to translation. This proves rigidity on both chains without assuming that an abstract isomorphism preserves directions. The fan has only one congruence class. The two swept families give respectively an abstract square grid and a rectangular grid of fixed dimensions glued to the same three faces along a full side, independent of the word. This proves the incidence claims.
+
+\subsection{Distances}
+A flip exchanges the two tilings of a unit regular hexagon. Its three tracks cross pairwise. No crossing in a fixed rectangle lies in a triangle, by the disjoint neighbor sets in the remaining family. Every triangle lies in one box as far as its three crossing tiles are concerned. A flip there changes one cube of the ideal, since the two triples of faces are the lower and upper faces of one cube. Conversely every available cube has all three required faces on the interface, so every legal change occurs.
+
+For tuples of ideals the exact distance is
+$d(I,J)=\sum_i|I_i\triangle J_i|$. Each step changes one cube. Delete maximal elements down to the intersection and add minimal missing elements up to the target to attain the bound. In particular the diameter is $sV$ for $V=m^2H$. In the quotient the distance is the minimum over images of the target, since paths project and quotient paths lift edge by edge by choosing matching representatives.
+
+For any two ideals $E,F$ in one box,
+$|E\cap F|\ge |E||F|/V$. In one dimension two decreasing functions have nonnegative covariance by taking half the expectation of the product of their differences at two independent samples. In a product, condition on the last coordinate, apply induction and use the one-dimensional inequality on the conditional means. Apply this to the indicators for the uniform product distribution. Thus for $a=|E|,b=|F|$ the distance is at most $a+b-2ab/V$, and replacing $F$ by $\theta F$ replaces this bound by its complement in $V$. Summing gives
+$d(I,J)+d(I,\theta J)\le sV$. The quotient diameter is $\floor{sV/2}$, since from the empty tuple an ideal tuple of that cardinality realizes the bound. Such a tuple is obtained by successive minimal additions, and all allowed symmetries preserve volume or complement it. This includes the short cubic case. For the longer chain $H$ is even, giving Theorem~\ref{count}.
+
+\section{Beyond the classified range}
+We prove Theorem~\ref{tail}. A single seam permits arbitrary repetition but a fixed repeated piece reaches only an arithmetic progression. The point of the construction is to realize a chosen residue modulo $2k$ in very few pieces.
+
+\subsection{Pieces with two short tracks}
+Use a new basis $e,f$ at $60^\circ$, $g=e-f$, and time $t(xe+yf)=x+y$. Partition $k$ steps into segments of lengths $a+b$ with nonnegative $a,b$, using in each segment the two paths $P=f^a e^b$ and $Q=e^b f^a$. Concatenate, and fill the grid between the paths in every segment. For $1\le r<k$ sweep $P$ through $k-r$ layers in direction $-g$. Add one further bottom layer along its first $l$ steps and one top layer in direction $g$ along the last $m$ steps of $Q$, with $0\le l,m<k$.
+
+Both paths strictly increase time and $Q$ is on the positive $g$ side of $P$. The sweep is a disk. Each grid attaches along its $P$ path and the extra layers along boundary intervals, without overlap by the time sections. There are $k-r$ full tracks crossing $g$ sides and optional short ones of lengths $l,m$. An $f$ step of $P$ connects to the corresponding $f$ step of $Q$ across $b$ grid tiles, and an $e$ step across $a$. Thus the other $k$ tracks have the required length exactly when
+\begin{equation}\label{rule}
+\text{opposite step count in segment}+
+\text{number of attached layers met}=r
+\end{equation}
+for each paired step. The short left track starts on the bottommost unit edge at time zero and the right one ends on the topmost at time $k$. Translate the next piece to identify its bottommost edge with that topmost one. The pieces meet just there, and nonconsecutive pieces are time-separated. If the next left length is $k-m$, the two short tracks concatenate to a full one. A two-ended piece changes the required left length (state) from $l$ to $k-m$, adding $2k-(r-1)$ tracks net of one join. Call $r-1$ the deficit.
+
+Start with $r=1,l=0,m=k-2$, a $(1,1)$ segment followed by a one-direction segment. Finish for even $k$ with $r=1,l=2,m=0$, two one-direction steps followed by $(1,1)$ pairs. For odd $k$ the terminal piece is the image under interchange of $e,f$ of the union of the grids
+\[
+\begin{array}{cl}
+1&[-1,0]g+[0,2]e\\
+2&f+[0,1]e+[0,k-1]f\\
+3&f+[-(k-1),0]g+[0,k-1]f\\
+4&[-k,-1]g+[0,1]e .
+\end{array}
+\]
+Before interchange, grids 4 and 1 meet along a unit $e$ edge, 3 and 2 along $k-1$ units parallel to $f$, 1 and 2 along $f+[0,1]e$, and 4 and 3 along $f+[-(k-1),0]g$. The remaining pairs meet only at $f$. These seams follow by fixing $t$ in each grid and comparing $e$ coordinates. They form a disk around $f$. The two tracks across $e$ sides of grid 1 extend into 4 and 2 respectively. The $k-1$ tracks across each long seam have length $1+(k-1)$ as well. Only the track across $g$ sides of grid 1 has length two, at the required bottom end after interchange. Thus this piece has $2k+1$ tracks including the short one. With only the two end pieces the total is $n_0=4k-1+[k\text{ odd}]$.
+
+\subsection{Transitions}
+The following operations follow directly from \eqref{rule}. Omit empty segments.
+\begin{itemize}
+\item For $l'\ge l$ of equal parity take $r=1,m=k-l'$, one-direction segments in the two attached portions and $(1,1)$ pairs between. This includes a loop of increment $2k$ at state 2.
+\item For $l\ge2$ and $k-l$ even, reset to 2 with $r=2,m=k-2$. Pair the first two and last $k-l$ steps as $(1,1)$ segments. The middle $l-2$ steps are one-direction and meet both layers.
+\item For odd $k$ and even $2\le l\le k-3$, move to $l+1$ with $r=2,m=k-l-1$. Pair the first $l-2$ and last $m$ steps as above. The middle $(2,1)$ has both $f$ steps on the left layer and its $e$ step on neither layer.
+\end{itemize}
+Write $p=1$ for even $k$, $p=2$ otherwise. A reset at 2 for even $k$, or a move to 3 followed by a reset for odd $k$, realizes deficit $p$. Hence all multiples of $p$ modulo $2k$ are reachable.
+
+For $j\ge3$ with $q=\ceil{k/(2j)}\ge4$ we now give a loop at 2 of at most five pieces with deficit $q\le D_j\le q+3$. Write $\delta=2jq-k$ and $[w]$ here for the segment $(w,w)$. The main piece is specified as follows.
+\begin{itemize}
+\item For $\delta=0$, take $r=q+1$ and $j$ copies of $[q]$. Cover the first on the left and all others on the right.
+\item For $\delta=1$, take $r=q+1$ and $(q,q-1)$ followed by $j-1$ copies of $[q]$. Cover the first segment on the left, the rest on the right together with the last $q$ steps of the first segment on $Q$. These are its $f$ steps, each meeting both layers.
+\item For $\delta=2$, take $r=q+1$ and use $[q]$ on the left, $[q-1]$ on both sides and $j-2$ copies of $[q]$ on the right.
+\item For $\delta\ge3$ take $r=q$. Begin with $\floor{\delta/2}-1$ copies of $[q-1]$ on the left. If $\delta$ is odd add $(q,q-1)$ with just its first $q$ steps on $P$ covered on the left. End with $[q-1]$ on the right, inserting as many unattached $[q]$ as needed before it to make $j$ segments.
+\end{itemize}
+The lengths sum to $k$ and \eqref{rule} holds, including in the last asymmetric segment since only the $f$ steps need the extra unit. The entry and exit states $l,k-m$ are at least two, $m\ge3$, and for even $k$ both states are even. If $l$ is odd first move to 3, then increase by an even amount as needed. After the main piece reset to 2, first increasing the exit state by one if $m$ is odd (then $k$ is odd and the exit state even). The total deficit is $r-1$ plus one for reset and at most two more. It is a multiple of $p$ by parity after fitting end pieces.
+
+\subsection{A quadratic decrease of the remaining deficit}
+On multiples of $p$ modulo $2k$ draw from every vertex $v$ an edge to $v-D$ of weight $2kb-D$ for each loop with $b$ pieces and deficit $D$ above. Let $d_v$ be shortest distances from zero. Take
+\[
+ N(k)=n_0+\max_v d_v-2k+p .
+\]
+Indeed $n_0+d_v$ is attainable, and any multiple of $2k$ can be added. The last possible omission in its class is at most $n_0+d_v-2k$.
+
+For $k\ge128$ start with any target deficit $0\le D<2k$ divisible by $p$. While $D\ge k/8+4$, subtract $D_4$, at most sixteen times. Thereafter for $D\ge10$ use
+$j=\ceil{k/(2(D-4))}$. Then $j\ge3$ and $4\le q\le D-4$ (use $k/(2j)\ge(D-4)/(1+2(D-4)/k)$). Subtracting $D_j$ leaves
+\[
+0\le D'\le D-\frac{D-4}{1+2(D-4)/k}\le4+2D^2/k .
+\]
+While $D^2\ge2k$ this gives $4D'/k\le(4D/k)^2$. The initial scaled value after the first stage is at most $5/8$, so after $O(\log\log k)$ squarings one must have left this range. One more subtraction if needed leaves less than ten. Use the basic deficit $p$ to finish. Every loop costs at most $10k$, proving Theorem~\ref{tail}. In particular a finite search for the remaining pairs suffices at each fixed $k\ge4$, since below the threshold the area is bounded and edge-connected tile sets of bounded size can be listed up to translation.
+
+\paragraph{Optional verification.}
+The single script in \texttt{Run\_Spectra.zip} performs exact checks on small examples, including the two counts in the introduction, by reconstructing tiles and comparing all twelve lattice orientations. Run \texttt{python3 verify.py} with assertions enabled. The script neither supplies exclusions nor replaces any argument above.
+\begin{thebibliography}{9}
+\bibitem{CK} M. Ciucu and C. Krattenthaler, \emph{Plane partitions II: $5\frac12$ symmetry classes}, \href{https://www.mat.univie.ac.at/~kratt/artikel/plane2.html}{authors' paper page}.
+\bibitem{S} R. P. Stanley, \emph{Symmetries of plane partitions}, J. Combin. Theory Ser. A 43 (1986), 103--113.
+\bibitem{B} S. R. Blackburn, \emph{Tredoku patterns}, Electron. J. Combin. 33 (2026), no. 3, P3.58. \url{https://doi.org/10.37236/13659}.
+\bibitem{R} M. Ridout, \emph{Professor Preece's tredoku tilings}, preprint (2025), \href{https://arxiv.org/abs/2511.12680}{arXiv:2511.12680}.
+\end{thebibliography}
+\end{document}
